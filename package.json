@@ -1,6 +1,6 @@
 {
   "name": "@openlibsdev/chart-maker",
-  "version": "1.0.0",
+  "version": "1.0.2",
   "description": "Chart engine: 29 chart types drawn into a <canvas> in a container you give it. No UI of its own; you build the controls and call the API. Export to PNG, SVG, PDF and other image formats.",
   "type": "module",
   "main": "./src/chart-maker.js",

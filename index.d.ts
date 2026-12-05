@@ -1,4 +1,4 @@
-// Type definitions for @openlibsdev/chart-maker 1.0.0
+// Type definitions for @openlibsdev/chart-maker 1.0.2
 // Generated from the library's own exports by tools/build_repos.py. Documentation: https://openlibs.dev/en/lib/chart-maker/
 /** ChartMaker.create("#chart") */
 export interface ChartMakerInstance {

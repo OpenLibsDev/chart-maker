@@ -1,5 +1,5 @@
 /*!
- * Chart-Maker v1.0.0 - chart & graph engine library (API-driven, headless, ES module).
+ * Chart-Maker v1.0.2 - chart & graph engine library (API-driven, headless, ES module).
  * Renders 29 chart types into a <canvas> in a container you provide.
  * No UI, no CSS beyond the canvas - build controls yourself and call the API.
  * Dependency: Chart.js (load first). Optional chart libs load on demand.
@@ -28,7 +28,7 @@ const BackForge = ImageForge.Background;   // backgrounds are image-forge's job 
 const locales = {};
 
 /* ===== APP CONFIG ===== */
-const APP = { name: "Chart-Maker", version: "1.0.0" };
+const APP = { name: "Chart-Maker", version: "1.0.2" };
 
 /* Lazily-loaded optional libraries (Chart.js, mathjs, topojson, jsPDF,
    canvas2svg) — kept as module-scoped variables rather than on `window`,

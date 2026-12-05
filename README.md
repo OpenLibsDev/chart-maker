@@ -20,7 +20,7 @@ Or straight in a page, without a build step (jsDelivr resolves the dependencies)
 
 ```html
 <script type="module">
-  import ChartMaker from "https://cdn.jsdelivr.net/npm/@openlibsdev/chart-maker@1.0.0/+esm";
+  import ChartMaker from "https://cdn.jsdelivr.net/npm/@openlibsdev/chart-maker@1.0.2/+esm";
 </script>
 ```
 
