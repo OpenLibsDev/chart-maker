@@ -1,0 +1,69 @@
+{
+  "name": "@openlibsdev/chart-maker",
+  "version": "1.0.0",
+  "description": "Chart engine: 29 chart types drawn into a <canvas> in a container you give it. No UI of its own; you build the controls and call the API. Export to PNG, SVG, PDF and other image formats.",
+  "type": "module",
+  "main": "./src/chart-maker.js",
+  "module": "./src/chart-maker.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./src/chart-maker.js"
+    }
+  },
+  "files": [
+    "src",
+    "index.d.ts",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node scripts/check.mjs"
+  },
+  "keywords": [
+    "openlibs",
+    "esm",
+    "browser",
+    "chart",
+    "maker"
+  ],
+  "license": "MIT",
+  "author": "OpenLibsDev",
+  "homepage": "https://openlibs.dev/en/app/chart-maker/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/OpenLibsDev/chart-maker.git"
+  },
+  "bugs": {
+    "url": "https://github.com/OpenLibsDev/chart-maker/issues"
+  },
+  "dependencies": {
+    "@openlibsdev/font-forge": "^1.0.0",
+    "@openlibsdev/image-forge": "^1.0.0",
+    "chart.js": "^4.4.1"
+  },
+  "optionalDependencies": {
+    "@sgratzl/chartjs-chart-boxplot": "^4.0.0",
+    "canvas2svg": "^1.0.16",
+    "chartjs-adapter-date-fns": "^3.0.0",
+    "chartjs-chart-error-bars": "^4.0.0",
+    "chartjs-chart-financial": "^0.2.1",
+    "chartjs-chart-funnel": "*",
+    "chartjs-chart-geo": "^4.0.0",
+    "chartjs-chart-graph": "^4.0.0",
+    "chartjs-chart-matrix": "^2.0.0",
+    "chartjs-chart-sankey": "^0.14.0",
+    "chartjs-chart-treemap": "^3.0.0",
+    "chartjs-chart-venn": "^4.0.0",
+    "chartjs-chart-wordcloud": "^4.0.0",
+    "chartjs-plugin-annotation": "^3.0.0",
+    "chartjs-plugin-crosshair": "*",
+    "chartjs-plugin-datalabels": "^2.0.0",
+    "chartjs-plugin-trendline": "*",
+    "chartjs-plugin-zoom": "^2.0.0",
+    "mathjs": "^12.0.0",
+    "topojson-client": "^3.0.0"
+  }
+}
