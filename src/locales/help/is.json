@@ -1,0 +1,40 @@
+{
+ "sections": [
+  [
+   "Fyrstu skrefin",
+   "Forskoðunin er hægra megin (efst í síma) og teiknast upp á nýtt við hverja breytingu; allar stillingar eru á spjaldinu „Stillingar grafs“ vinstra megin (neðst í síma). Veldu tegund grafs, sláðu inn titil og heiti gagnaraðar, fylltu út gagnatöfluna og opnaðu svo „Flytja út“ til að sækja myndina eða vista verkefnið."
+  ],
+  [
+   "Tegundir myndrita",
+   "<p>Það eru 29 tegund, flokkaðar eftir því hvernig gögnin eru slegin inn:</p><ul><li><b>Merki / gildi</b>: súlurit, línurit, flatarrit, lárétt súlurit, kökurit, kleinuhringur, ratsjárrit, pólflötur, orðaský.</li><li><b>X / Y punktar</b>: punktarit (X, Y), kúlurit (X, Y, stærð).</li><li><b>Nokkur gagnasöfn</b>: staflað, hópað, fjöllínurit, blandað (hvert safn er súla eða lína).</li><li><b>Flokkur og gildalisti</b>: kassarit, fiðlurit.</li><li><b>Stigveldi</b>: trjákort (merki, gildi, hópur).</li><li><b>Reitanet</b>: hitakort (X, Y, gildi).</li><li><b>Flæði</b>: sankey (frá, til, flæði).</li><li><b>Kort</b>: litakort (land valið úr lista, gildi).</li><li><b>Súlur með skekkjumörkum</b></li><li><b>Kertastika / OHLC</b></li><li><b>Trekt</b></li><li><b>Venn</b></li><li><b>Net (graf)</b></li><li><b>Mælir</b></li><li><b>Fall</b> (y = f(x))</li></ul>"
+  ],
+  [
+   "Innsláttur gagna",
+   "<p>Gagnataflan aðlagast valinni tegund. «Bæta við röð» bætir við færslu, krossinn fjarlægir eina.</p><ul><li><b>Merki / gildi</b>: merki og tala.</li><li><b>Punktar</b>: X og Y (kúlur hafa einnig stærð).</li><li><b>Nokkur gagnasöfn</b>: flokkar eru aðgreindir með kommum, gildi hvers safns eru listi af tölum aðgreindum með kommum; í blönduðu er hvert safn stillt á súlu eða línu.</li><li><b>Kassi / fiðla</b>: listi af tölum aðgreindum með kommum í gildareitnum.</li><li><b>Hitakort</b>: X, Y (flokkar) og gildi.</li><li><b>Sankey</b>: frá, til og magn flæðis.</li><li><b>Litakort</b>: landið er valið úr fellilista (nöfn á tungumáli viðmótsins), auk gildis.</li><li><b>Súlur með skekkjumörkum</b>: Merki, Gildi, Skekkja.</li><li><b>Kertastika / OHLC</b>: Dagsetning, O/H/L/C.</li><li><b>Trekt</b>: Merki, Gildi.</li><li><b>Venn</b>: Mengi (með kommu), Gildi.</li><li><b>Net (graf)</b>: Hnútar (með kommu), Frá/Til.</li><li><b>Mælir</b>: Gildi, Hám.</li><li><b>Fall</b> tegundin teiknar y = f(x). Sláðu inn segð — t.d. <code>sin(x)</code>, <code>x^2</code>, <code>sqrt(x)</code> — X-bil (lágm og hám) og fjölda punkta. Fall reiknar segðina og teiknar ferilinn; formúlan birtist einnig í gagnalistanum undir ritinu.</li></ul>"
+  ],
+  [
+   "Flytja út",
+   "Hnappurinn „Flytja út“ opnar glugga: skráarheiti, snið (PNG, JPEG, WebP, AVIF, GIF, BMP, TIFF, ICO, SVG eða PDF), breidd og hæð í dílum (autt = núverandi stærð grafsins) og „Hafa gögn með“, sem bætir gagnalistanum undir grafið. Hnapparnir fyrir neðan sækja myndina, prenta hana (prentglugginn getur líka vistað PDF) eða vista verkefnið í .json-skrá með öllum stillingum."
+  ],
+  [
+   "Innflutningur og verkefni",
+   "Hnappurinn „Flytja inn“ opnar glugga: veldu .json-verkefnisskrá og hún hleðst strax inn með öllum gögnum og stillingum. „Endurheimta óvistaða vinnu“ sækir vinnuna sem vafrinn vistaði sjálfkrafa."
+  ],
+  [
+   "Gögn úr töflu (CSV)",
+   "Undir gagnaforminu ýtið á „Hlaða inn töflu (CSV)“ og veljið CSV-skrá, eða sendið töflu hingað úr öðru forriti. Dálkarnir fylgja röð formsins (til dæmis merki og gildi); hauslínu er sleppt. Skiltákn: komma, semíkomma eða dálkstopp. Afturkallað í einu skrefi."
+  ],
+  [
+   "Flýtilyklar",
+   "Ctrl/Cmd+Z — afturkalla; Ctrl/Cmd+Y eða Ctrl/Cmd+Shift+Z — endurtaka; Ctrl/Cmd+S — útflutningsgluggi; Ctrl/Cmd+O — innflutningsgluggi; Ctrl/Cmd+J — atvikaskrá. Í textareitum afturkalla og endurtaka Ctrl+Z og Ctrl+Y innslátt eins og venjulega."
+  ],
+  [
+   "Afturköllun og annáll",
+   "<ul><li><b>Afturkalla / Endurtaka</b>: fara fram og til baka um breytingar á gögnum og stillingum.</li><li><b>Annáll</b>: geymir aðgerðir, ábendingar og villur; hægt er að hreinsa hann.</li></ul>"
+  ],
+  [
+   "Ítarlegt",
+   "<p>Hlutinn «Ítarlegt» yfir töflunni safnar valfrjálsum stillingum: undirtitill; línumýking, þrepa-, punkta- og fylltar línur; staflaður og lografræðilegur Y-ás; grisjun; staðsetning skýringar; punktastærð og línubreidd; lengd og mýking hreyfingar; og áhrif eftir þörfum — gagnamerkingar, aðdráttur/hliðrun, skýringar, leitnilína og krosshár. Í samsettum og fjölritum getur hver gagnaröð notað vinstri eða hægri Y-ás. Hver valkostur birtist aðeins fyrir viðeigandi gerðir.</p>"
+  ]
+ ]
+}

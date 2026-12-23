@@ -1,0 +1,40 @@
+{
+ "sections": [
+  [
+   "Fillimi",
+   "Parapamja është djathtas (lart në telefon) dhe rivizatohet me çdo ndryshim; të gjitha cilësimet janë në kartën «Cilësimet e grafikut» majtas (poshtë në telefon). Zgjidhni një lloj grafiku, shkruani një titull dhe emrin e serisë së të dhënave, plotësoni tabelën e të dhënave, pastaj hapni «Eksporto» për të shkarkuar imazhin ose për të ruajtur projektin."
+  ],
+  [
+   "Llojet e grafikëve",
+   "<p>Ka 29 lloje, të grupuar sipas mënyrës së futjes së të dhënave:</p><ul><li><b>Etiketë / vlerë</b>: shtylla, vijë, zonë, shtylla horizontale, byrek, unazë, radar, zonë polare, re fjalësh.</li><li><b>Pika X / Y</b>: shpërndarje (X, Y), flluska (X, Y, madhësi).</li><li><b>Disa grupe të dhënash</b>: të stivosura, të grupuara, shumëvijëshe, të kombinuara (çdo grup është shtyllë ose vijë).</li><li><b>Kategori dhe listë vlerash</b>: grafik kutie, violinë.</li><li><b>Hierarki</b>: treemap (etiketë, vlerë, grup).</li><li><b>Rrjetë</b>: hartë nxehtësie (X, Y, vlerë).</li><li><b>Rrjedha</b>: sankey (nga, te, rrjedha).</li><li><b>Hartë</b>: koropletike (shteti i zgjedhur nga një listë, vlerë).</li><li><b>Shtylla me shirita gabimi</b></li><li><b>Qirinj / OHLC</b></li><li><b>Hinkë</b></li><li><b>Venn</b></li><li><b>Graf (rrjet)</b></li><li><b>Treguesi</b></li><li><b>Funksion</b> (y = f(x))</li></ul>"
+  ],
+  [
+   "Futja e të dhënave",
+   "<p>Tabela e të dhënave përshtatet me llojin e zgjedhur. «Shto rresht» shton një zë, kryqi heq një.</p><ul><li><b>Etiketë / vlerë</b>: një etiketë dhe një numër.</li><li><b>Pika</b>: X dhe Y (flluska ka edhe madhësi).</li><li><b>Disa grupe të dhënash</b>: kategoritë ndahen me presje, vlerat e çdo grupi janë një listë numrash të ndarë me presje; te e kombinuara çdo grup vendoset shtyllë ose vijë.</li><li><b>Kuti / violinë</b>: një listë numrash të ndarë me presje në fushën e vlerave.</li><li><b>Hartë nxehtësie</b>: X, Y (kategori) dhe një vlerë.</li><li><b>Sankey</b>: nga, te dhe sasia e rrjedhës.</li><li><b>Koropletike</b>: shteti zgjidhet nga një listë rënëse (emrat në gjuhën e ndërfaqes), plus një vlerë.</li><li><b>Shtylla me shirita gabimi</b>: Etiketë, Vlerë, Gabim.</li><li><b>Qirinj / OHLC</b>: Data, O/H/L/C.</li><li><b>Hinkë</b>: Etiketë, Vlerë.</li><li><b>Venn</b>: Bashkësi (ndarë me presje), Vlerë.</li><li><b>Graf (rrjet)</b>: Nyje (ndarë me presje), Nga/Te.</li><li><b>Treguesi</b>: Vlerë, Maks.</li><li>Tipi <b>Funksion</b> vizaton y = f(x). Fut një shprehje — p.sh. <code>sin(x)</code>, <code>x^2</code>, <code>sqrt(x)</code> — intervalin X (min dhe maks) dhe numrin e pikave. Funksion e vlerëson shprehjen dhe vizaton kurbën; formula shfaqet edhe në listën e të dhënave nën grafik.</li></ul>"
+  ],
+  [
+   "Eksporto",
+   "Butoni „Eksporto“ hap një dritare: emri i skedarit, formati (PNG, JPEG, WebP, AVIF, GIF, BMP, TIFF, ICO, SVG ose PDF), gjerësia dhe lartësia në piksel (bosh = madhësia aktuale e grafikut) dhe „Përfshi të dhënat“, që shton listën e të dhënave nën grafik. Butonat më poshtë shkarkojnë figurën, e shtypin (dritarja e shtypjes mund të ruajë edhe PDF) ose ruajnë projektin në një skedar .json me të gjitha cilësimet."
+  ],
+  [
+   "Importi dhe projekti",
+   "Butoni „Importo“ hap një dritare: zgjidhni një skedar projekti .json dhe ai ngarkohet menjëherë me të gjitha të dhënat dhe cilësimet. „Rikthe punën e paruajtur“ kthen punën që shfletuesi e ruajti automatikisht."
+  ],
+  [
+   "Të dhëna nga një tabelë (CSV)",
+   "Nën formularin e të dhënave shtypni «Ngarko një tabelë (CSV)» dhe zgjidhni një skedar CSV, ose dërgoni këtu një tabelë nga një aplikacion tjetër. Kolonat ndjekin rendin e formularit (për shembull etiketa dhe vlera); rreshti i titujve kapërcehet. Ndarësi: presje, pikëpresje ose tabulim. Zhbëhet me një hap."
+  ],
+  [
+   "Shkurtore tastiere",
+   "Ctrl/Cmd+Z — zhbëj; Ctrl/Cmd+Y ose Ctrl/Cmd+Shift+Z — ribëj; Ctrl/Cmd+S — dritarja e eksportit; Ctrl/Cmd+O — dritarja e importit; Ctrl/Cmd+J — ditari. Në fushat e tekstit Ctrl+Z dhe Ctrl+Y zhbëjnë dhe ribëjnë shkrimin si zakonisht."
+  ],
+  [
+   "Zhbërja dhe ditari",
+   "<ul><li><b>Zhbëj / Ribëj</b>: kthe ndryshimet e të dhënave dhe cilësimeve para dhe prapa.</li><li><b>Ditari</b>: ruan veprimet, këshillat dhe gabimet; mund të pastrohet.</li></ul>"
+  ],
+  [
+   "Të avancuara",
+   "<p>Seksioni «Të avancuara» mbi tabelën grupon cilësime opsionale: nëntitull; zbutje, vija me shkallë, me ndërprerje dhe të mbushura; bosht Y i stivosur dhe logaritmik; rrallim; pozicioni i legjendës; madhësia e pikës dhe trashësia e vijës; kohëzgjatja dhe zbutja e animacionit; dhe efekte sipas kërkesës — etiketa, zoom/lëvizje, shënime, vijë trendi dhe objektiv. Në grafikët e kombinuar dhe të shumëfishtë çdo grup mund të përdorë boshtin Y majtas ose djathtas. Çdo opsion shfaqet vetëm për tipet përkatëse.</p>"
+  ]
+ ]
+}

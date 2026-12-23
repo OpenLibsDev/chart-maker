@@ -1,0 +1,40 @@
+{
+ "sections": [
+  [
+   "Erste Schritte",
+   "Die Vorschau ist rechts (auf dem Handy oben) und wird bei jeder Änderung neu gezeichnet; alle Einstellungen sind in der Karte „Diagrammeinstellungen“ links (auf dem Handy unten). Wählen Sie einen Diagrammtyp, geben Sie einen Titel und einen Datensatznamen ein, füllen Sie die Datentabelle aus und öffnen Sie dann „Export“, um das Bild herunterzuladen oder das Projekt zu speichern."
+  ],
+  [
+   "Diagrammtypen",
+   "<p>Es gibt 29 Typen, gruppiert danach, wie ihre Daten eingegeben werden:</p><ul><li><b>Bezeichnung / Wert</b>: Balken, Linie, Fläche, horizontale Balken, Kreis, Ring, Radar, Polarfläche, Wortwolke.</li><li><b>X / Y-Punkte</b>: Streudiagramm (X, Y), Blase (X, Y, Größe).</li><li><b>Mehrere Datensätze</b>: gestapelt, gruppiert, mehrere Linien, kombiniert (jeder Datensatz ist ein Balken oder eine Linie).</li><li><b>Kategorie und Werteliste</b>: Boxplot, Violine.</li><li><b>Hierarchie</b>: Treemap (Bezeichnung, Wert, Gruppe).</li><li><b>Raster</b>: Heatmap (X, Y, Wert).</li><li><b>Flüsse</b>: Sankey (von, nach, Fluss).</li><li><b>Karte</b>: Choroplethenkarte (Land aus einer Liste, Wert).</li><li><b>Balken mit Fehlerbalken</b></li><li><b>Kerzen / OHLC</b></li><li><b>Trichter</b></li><li><b>Venn</b></li><li><b>Graph (Netzwerk)</b></li><li><b>Messuhr</b></li><li><b>Funktion</b> (y = f(x))</li></ul>"
+  ],
+  [
+   "Daten eingeben",
+   "<p>Die Datentabelle passt sich dem gewählten Typ an. «Zeile hinzufügen» fügt einen Eintrag hinzu, das Kreuz entfernt einen.</p><ul><li><b>Bezeichnung / Wert</b>: eine Bezeichnung und eine Zahl.</li><li><b>Punkte</b>: X und Y (Blase hat zusätzlich Größe).</li><li><b>Mehrere Datensätze</b>: Kategorien durch Komma getrennt, die Werte jedes Datensatzes als durch Komma getrennte Zahlenliste; bei Kombiniert wird jeder Datensatz auf Balken oder Linie gesetzt.</li><li><b>Boxplot / Violine</b>: eine durch Komma getrennte Zahlenliste im Wertefeld.</li><li><b>Heatmap</b>: X, Y (Kategorien) und ein Wert.</li><li><b>Sankey</b>: von, nach und die Flussmenge.</li><li><b>Choroplethenkarte</b>: das Land wird aus einer Dropdown-Liste gewählt (Namen in der Oberflächensprache), plus ein Wert.</li><li><b>Balken mit Fehlerbalken</b>: Bezeichnung, Wert, Fehler.</li><li><b>Kerzen / OHLC</b>: Datum, O/H/L/C.</li><li><b>Trichter</b>: Bezeichnung, Wert.</li><li><b>Venn</b>: Mengen (kommagetrennt), Wert.</li><li><b>Graph (Netzwerk)</b>: Knoten (kommagetrennt), Von/Nach.</li><li><b>Messuhr</b>: Wert, Max.</li><li>Der Typ <b>Funktion</b> zeichnet y = f(x). Geben Sie einen Ausdruck ein — z. B. <code>sin(x)</code>, <code>x^2</code>, <code>sqrt(x)</code> — den X-Bereich (Min und Max) und die Punktanzahl. Funktion wertet den Ausdruck aus und zeichnet die Kurve; die Formel erscheint auch in der Datenliste unter dem Diagramm.</li></ul>"
+  ],
+  [
+   "Export",
+   "Die Schaltfläche „Export“ öffnet ein Fenster: Dateiname, Format (PNG, JPEG, WebP, AVIF, GIF, BMP, TIFF, ICO, SVG oder PDF), Breite und Höhe in Pixeln (leer = aktuelle Diagrammgröße) und „Daten einbeziehen“, das die Datenliste unter dem Diagramm hinzufügt. Die Schaltflächen darunter laden das Bild herunter, drucken es (im Druckdialog lässt sich auch ein PDF speichern) oder speichern das Projekt als .json-Datei mit allen Einstellungen."
+  ],
+  [
+   "Import und Projekt",
+   "Die Schaltfläche „Import“ öffnet ein Fenster: Wählen Sie eine .json-Projektdatei, sie wird sofort mit allen Daten und Einstellungen geladen. „Nicht gespeicherte Arbeit wiederherstellen“ holt die Arbeit zurück, die der Browser automatisch gespeichert hat."
+  ],
+  [
+   "Daten aus einer Tabelle (CSV)",
+   "Drücken Sie unter dem Datenformular „Tabelle laden (CSV)“ und wählen Sie eine CSV-Datei, oder senden Sie eine Tabelle aus einer anderen App hierher. Die Spalten folgen der Reihenfolge des Datenformulars (z. B. Beschriftung, Wert); eine Kopfzeile wird übersprungen. Trennzeichen: Komma, Semikolon oder Tab. Ein Schritt macht es rückgängig."
+  ],
+  [
+   "Tastenkürzel",
+   "Strg/Cmd+Z — rückgängig; Strg/Cmd+Y oder Strg/Cmd+Umschalt+Z — wiederholen; Strg/Cmd+S — Exportfenster; Strg/Cmd+O — Importfenster; Strg/Cmd+J — Protokoll. In Textfeldern machen Strg+Z und Strg+Y wie gewohnt die Eingabe rückgängig bzw. wiederholen sie."
+  ],
+  [
+   "Rückgängig und Protokoll",
+   "<ul><li><b>Rückgängig / Wiederholen</b>: Änderungen an Daten und Einstellungen zurücknehmen und wiederherstellen.</li><li><b>Protokoll</b>: hält Aktionen, Hinweise und Fehler fest; es kann geleert werden.</li></ul>"
+  ],
+  [
+   "Erweitert",
+   "<p>Der Bereich «Erweitert» über der Datentabelle fasst optionale Einstellungen zusammen: Untertitel; Linienglättung, Stufen-, gestrichelte und gefüllte Linien; gestapelte und logarithmische Y-Achse; Dezimierung; Legendenposition; Punktgröße und Linienstärke; Animationsdauer und -übergang; sowie Effekte bei Bedarf — Datenbeschriftungen, Zoom/Verschieben, Anmerkungen, Trendlinie und Fadenkreuz. In Kombi- und Multi-Diagrammen kann jeder Datensatz die linke oder rechte Y-Achse nutzen. Jede Option erscheint nur für passende Typen.</p>"
+  ]
+ ]
+}

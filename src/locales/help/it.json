@@ -1,0 +1,40 @@
+{
+ "sections": [
+  [
+   "Per iniziare",
+   "L’anteprima è a destra (in alto su un telefono) e si ridisegna a ogni modifica; tutte le impostazioni sono nella scheda «Impostazioni del grafico» a sinistra (in basso su un telefono). Scegli un tipo di grafico, inserisci un titolo e un nome della serie, compila la tabella dei dati, poi apri «Esporta» per scaricare l’immagine o salvare il progetto."
+  ],
+  [
+   "Tipi di grafico",
+   "<p>Esistono 29 tipi, raggruppati in base a come si inseriscono i dati:</p><ul><li><b>Etichetta / valore</b>: barre, linea, area, barre orizzontali, torta, ciambella, radar, area polare, nuvola di parole.</li><li><b>Punti X / Y</b>: dispersione (X, Y), bolle (X, Y, dimensione).</li><li><b>Più set di dati</b>: impilate, raggruppate, multilinea, combinato (ogni set è una barra o una linea).</li><li><b>Categoria ed elenco di valori</b>: box plot, violino.</li><li><b>Gerarchia</b>: treemap (etichetta, valore, gruppo).</li><li><b>Griglia</b>: mappa di calore (X, Y, valore).</li><li><b>Flussi</b>: sankey (da, a, flusso).</li><li><b>Mappa</b>: coropletica (paese scelto da un elenco, valore).</li><li><b>Barre con barre di errore</b></li><li><b>Candele / OHLC</b></li><li><b>Imbuto</b></li><li><b>Venn</b></li><li><b>Grafo (rete)</b></li><li><b>Indicatore</b></li><li><b>Funzione</b> (y = f(x))</li></ul>"
+  ],
+  [
+   "Inserimento dati",
+   "<p>La tabella dei dati si adatta al tipo scelto. «Aggiungi riga» aggiunge una voce, la croce ne rimuove una.</p><ul><li><b>Etichetta / valore</b>: un’etichetta e un numero.</li><li><b>Punti</b>: X e Y (le bolle hanno anche la dimensione).</li><li><b>Più set di dati</b>: le categorie sono separate da virgole, i valori di ogni set sono un elenco di numeri separati da virgole; in combinato ogni set è impostato su barra o linea.</li><li><b>Box / violino</b>: un elenco di numeri separati da virgole nel campo dei valori.</li><li><b>Mappa di calore</b>: X, Y (categorie) e un valore.</li><li><b>Sankey</b>: da, a e la quantità del flusso.</li><li><b>Coropletica</b>: il paese si sceglie da un elenco a discesa (nomi nella lingua dell’interfaccia), più un valore.</li><li><b>Barre con barre di errore</b>: Etichetta, Valore, Errore.</li><li><b>Candele / OHLC</b>: Data, O/H/L/C.</li><li><b>Imbuto</b>: Etichetta, Valore.</li><li><b>Venn</b>: Insiemi (separati da virgola), Valore.</li><li><b>Grafo (rete)</b>: Nodi (separati da virgola), Da/A.</li><li><b>Indicatore</b>: Valore, Max.</li><li>Il tipo <b>Funzione</b> traccia y = f(x). Inserisci un'espressione — es. <code>sin(x)</code>, <code>x^2</code>, <code>sqrt(x)</code> — l'intervallo X (min e max) e il numero di punti. Funzione valuta l'espressione e disegna la curva; la formula compare anche nell'elenco dati sotto il grafico.</li></ul>"
+  ],
+  [
+   "Esporta",
+   "Il pulsante «Esporta» apre una finestra: nome del file, formato (PNG, JPEG, WebP, AVIF, GIF, BMP, TIFF, ICO, SVG o PDF), larghezza e altezza in pixel (vuoto = dimensione attuale del grafico) e «Includi i dati», che aggiunge l'elenco dei dati sotto il grafico. I pulsanti sotto scaricano l'immagine, la stampano (la finestra di stampa può anche salvare un PDF) o salvano il progetto in un file .json con tutte le impostazioni."
+  ],
+  [
+   "Importazione e progetto",
+   "Il pulsante «Importa» apre una finestra: scegliete un file di progetto .json e viene caricato subito con tutti i dati e le impostazioni. «Ripristina il lavoro non salvato» recupera il lavoro che il browser ha salvato automaticamente."
+  ],
+  [
+   "Dati da una tabella (CSV)",
+   "Sotto il modulo dei dati premete «Carica una tabella (CSV)» e scegliete un file CSV, oppure inviate qui una tabella da un’altra app. Le colonne seguono l’ordine del modulo (per esempio etichetta e valore); la riga di intestazione viene saltata. Separatore: virgola, punto e virgola o tabulazione. Si annulla con un passo."
+  ],
+  [
+   "Scorciatoie da tastiera",
+   "Ctrl/Cmd+Z — annulla; Ctrl/Cmd+Y o Ctrl/Cmd+Maiusc+Z — ripeti; Ctrl/Cmd+S — finestra di esportazione; Ctrl/Cmd+O — finestra di importazione; Ctrl/Cmd+J — registro. Nei campi di testo Ctrl+Z e Ctrl+Y annullano e ripetono la digitazione come al solito."
+  ],
+  [
+   "Annullamento e registro",
+   "<ul><li><b>Annulla / Ripeti</b>: torna indietro e avanti sulle modifiche di dati e impostazioni.</li><li><b>Registro</b>: conserva azioni, suggerimenti ed errori; può essere cancellato.</li></ul>"
+  ],
+  [
+   "Avanzate",
+   "<p>La sezione «Avanzate» sopra la tabella raccoglie impostazioni opzionali: sottotitolo; smussatura, linee a gradini, tratteggiate e riempite; asse Y impilato e logaritmico; decimazione; posizione della legenda; dimensione punti e spessore linea; durata ed easing dell'animazione; ed effetti su richiesta — etichette, zoom/spostamento, annotazioni, linea di tendenza e mirino. Nei grafici combinati e multipli ogni serie può usare l'asse Y sinistro o destro. Ogni opzione appare solo per i tipi pertinenti.</p>"
+  ]
+ ]
+}

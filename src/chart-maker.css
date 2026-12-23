@@ -1,0 +1,20 @@
+/*!
+ * chart-maker.css — only what Bootstrap utility classes genuinely cannot
+ * express; everything else is plain Bootstrap. All styling for
+ * chart-maker.html / chart-maker.js / chart-maker_ui.js lives here.
+ *
+ * License: MIT.
+ */
+.chart-stage { height: 60vh; min-height: 320px; }
+.table-responsive input[type=date].form-control { min-width: 9rem; }
+
+
+/* ---- chart-maker.js ---- */
+.cm-print-iframe { position: fixed; right: 0; bottom: 0; width: 0; height: 0; border: 0; }
+.cm-canvas-el { display: block; width: 100%; height: 100%; }
+
+/* ---- chart-maker.html inline script: #chartData box ---- */
+.cm-chart-data-box { background: var(--cm-data-bg, inherit); color: var(--cm-data-fg, inherit); }
+
+/* the settings column needs room for the data table */
+.ol-layout{--ol-panel-w:420px}

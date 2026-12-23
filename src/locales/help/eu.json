@@ -1,0 +1,40 @@
+{
+ "sections": [
+  [
+   "Hasteko",
+   "Aurrebista eskuinean dago (telefonoan goian) eta aldaketa bakoitzean berriro marrazten da; ezarpen guztiak ezkerreko «Diagramaren ezarpenak» txartelean daude (telefonoan behean). Aukeratu diagrama mota bat, idatzi izenburu bat eta datu-sortaren izena, bete datu-taula eta ireki «Esportatu» irudia deskargatzeko edo proiektua gordetzeko."
+  ],
+  [
+   "Grafiko motak",
+   "<p>29 mota daude, datuak sartzeko moduaren arabera taldekatuta:</p><ul><li><b>Etiketa / balioa</b>: barra, lerroa, azalera, barra horizontala, tarta, eraztuna, radarra, azalera polarra, hitz-hodeia.</li><li><b>X / Y puntuak</b>: sakabanaketa (X, Y), burbuila (X, Y, tamaina).</li><li><b>Datu-multzo bat baino gehiago</b>: metatua, taldekatua, lerro anitz, konbinatua (multzo bakoitza barra edo lerro bat da).</li><li><b>Kategoria eta balio-zerrenda</b>: kutxa-diagrama, biolina.</li><li><b>Hierarkia</b>: zuhaitz-mapa (etiketa, balioa, taldea).</li><li><b>Sareta</b>: bero-mapa (X, Y, balioa).</li><li><b>Fluxuak</b>: sankey (nondik, nora, fluxua).</li><li><b>Mapa</b>: koropletikoa (zerrendatik hautatutako herrialdea, balioa).</li><li><b>Errore-barradun barrak</b></li><li><b>Kandelak / OHLC</b></li><li><b>Inbutua</b></li><li><b>Venn</b></li><li><b>Grafoa (sarea)</b></li><li><b>Neurgailua</b></li><li><b>Funtzioa</b> (y = f(x))</li></ul>"
+  ],
+  [
+   "Datuak sartzea",
+   "<p>Datu-taula hautatutako motara egokitzen da. «Gehitu errenkada»-k sarrera bat gehitzen du, gurutzeak bat kentzen du.</p><ul><li><b>Etiketa / balioa</b>: etiketa bat eta zenbaki bat.</li><li><b>Puntuak</b>: X eta Y (burbuilak tamaina ere badu).</li><li><b>Datu-multzo bat baino gehiago</b>: kategoriak komaz bereizten dira, multzo bakoitzaren balioak komaz bereizitako zenbaki-zerrenda bat dira; konbinatuan multzo bakoitza barra edo lerro gisa ezartzen da.</li><li><b>Kutxa / biolina</b>: komaz bereizitako zenbaki-zerrenda bat balioen eremuan.</li><li><b>Bero-mapa</b>: X, Y (kategoriak) eta balio bat.</li><li><b>Sankey</b>: nondik, nora eta fluxuaren kopurua.</li><li><b>Koropletikoa</b>: herrialdea goitibeherako zerrenda batetik hautatzen da (izenak interfazearen hizkuntzan), gehi balio bat.</li><li><b>Errore-barradun barrak</b>: Etiketa, Balioa, Errorea.</li><li><b>Kandelak / OHLC</b>: Data, O/H/L/C.</li><li><b>Inbutua</b>: Etiketa, Balioa.</li><li><b>Venn</b>: Multzoak (komaz bereizita), Balioa.</li><li><b>Grafoa (sarea)</b>: Nodoak (komaz bereizita), Nondik/Nora.</li><li><b>Neurgailua</b>: Balioa, Max.</li><li><b>Funtzioa</b> motak y = f(x) marrazten du. Sartu adierazpen bat — adib. <code>sin(x)</code>, <code>x^2</code>, <code>sqrt(x)</code> —, X tartea (min eta max) eta puntu kopurua. Funtzioa-ek adierazpena ebaluatu eta kurba marrazten du; formula grafikoaren azpiko datu-zerrendan ere agertzen da.</li></ul>"
+  ],
+  [
+   "Esportatu",
+   "«Esportatu» botoiak leiho bat irekitzen du: fitxategiaren izena, formatua (PNG, JPEG, WebP, AVIF, GIF, BMP, TIFF, ICO, SVG edo PDF), zabalera eta altuera pixeletan (hutsik = grafikoaren uneko tamaina) eta «Sartu datuak», datuen zerrenda grafikoaren azpian gehitzen duena. Azpiko botoiek irudia deskargatzen dute, inprimatzen dute (inprimatzeko leihoak PDF bat ere gorde dezake) edo proiektua .json fitxategi batean gordetzen dute ezarpen guztiekin."
+  ],
+  [
+   "Inportatzea eta proiektua",
+   "«Inportatu» botoiak leiho bat irekitzen du: aukeratu .json proiektu-fitxategi bat eta berehala kargatuko da datu eta ezarpen guztiekin. «Leheneratu gorde gabeko lana» aukerak nabigatzaileak automatikoki gordetako lana itzultzen du."
+  ],
+  [
+   "Taula bateko datuak (CSV)",
+   "Datu-inprimakiaren azpian sakatu «Kargatu taula (CSV)» eta aukeratu CSV fitxategi bat, edo bidali taula bat hona beste aplikazio batetik. Zutabeak inprimakiaren ordenan doaz (adibidez, etiketa eta balioa); goiburu-lerroa saltatzen da. Bereizlea: koma, puntu eta koma edo tabulazioa. Urrats batean desegiten da."
+  ],
+  [
+   "Teklatuko lasterbideak",
+   "Ctrl/Cmd+Z — desegin; Ctrl/Cmd+Y edo Ctrl/Cmd+Shift+Z — berregin; Ctrl/Cmd+S — esportatzeko leihoa; Ctrl/Cmd+O — inportatzeko leihoa; Ctrl/Cmd+J — egunkaria. Testu-eremuetan Ctrl+Z eta Ctrl+Y ohi bezala idazketa desegiten eta berregiten dute."
+  ],
+  [
+   "Desegitea eta egunkaria",
+   "<ul><li><b>Desegin / Berregin</b>: datu- eta ezarpen-aldaketak aurrera eta atzera eraman.</li><li><b>Egunkaria</b>: ekintzak, aholkuak eta erroreak gordetzen ditu; garbitu daiteke.</li></ul>"
+  ],
+  [
+   "Aurreratua",
+   "<p>Datu-taularen gaineko «Aurreratua» atalak aukerako ezarpenak biltzen ditu: azpititulua; lerro-leuntzea, mailakako, etenak eta beteak; Y ardatz pilatua eta logaritmikoa; dezimazioa; legendaren kokapena; puntu-tamaina eta lerro-lodiera; animazioaren iraupena eta leuntzea; eta eskaera bidezko efektuak — etiketak, zoom/mugitu, oharrak, joera-lerroa eta gurutzagunea. Konbinatutako eta anitzeko grafikoetan multzo bakoitzak ezker edo eskuin Y ardatza erabil dezake. Aukera bakoitza dagokion motetan baino ez da agertzen.</p>"
+  ]
+ ]
+}

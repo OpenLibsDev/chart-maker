@@ -1,0 +1,40 @@
+{
+ "sections": [
+  [
+   "Prvi koraci",
+   "Pregled je desno (na mobitelu gore) i ponovno se iscrtava pri svakoj promjeni; sve postavke su u kartici „Postavke grafikona” lijevo (na mobitelu dolje). Odaberite vrstu grafikona, upišite naslov i naziv skupa podataka, ispunite tablicu podataka, a zatim otvorite „Izvoz” da preuzmete sliku ili spremite projekt."
+  ],
+  [
+   "Vrste grafikona",
+   "<p>Postoji 29 vrsta, grupiranih prema načinu unosa podataka:</p><ul><li><b>Oznaka / vrijednost</b>: stupčasti, linijski, površinski, vodoravni stupčasti, kružni, prstenasti, radarski, polarna površina, oblak riječi.</li><li><b>Točke X / Y</b>: raspršeni (X, Y), mjehurićasti (X, Y, veličina).</li><li><b>Nekoliko skupova podataka</b>: složeni, grupirani, višelinijski, kombinirani (svaki skup je stupac ili linija).</li><li><b>Kategorija i popis vrijednosti</b>: kutijasti dijagram, violinski.</li><li><b>Hijerarhija</b>: treemap (oznaka, vrijednost, grupa).</li><li><b>Mreža</b>: toplinska karta (X, Y, vrijednost).</li><li><b>Tokovi</b>: sankey (od, do, tok).</li><li><b>Karta</b>: kartogram (država odabrana s popisa, vrijednost).</li><li><b>Stupci s prikazom pogreške</b></li><li><b>Svijećnjak / OHLC</b></li><li><b>Lijevak</b></li><li><b>Vennov</b></li><li><b>Graf (mreža)</b></li><li><b>Mjerač</b></li><li><b>Funkcija</b> (y = f(x))</li></ul>"
+  ],
+  [
+   "Unos podataka",
+   "<p>Tablica podataka prilagođava se odabranoj vrsti. «Dodaj redak» dodaje unos, križić ga uklanja.</p><ul><li><b>Oznaka / vrijednost</b>: oznaka i broj.</li><li><b>Točke</b>: X i Y (mjehurići imaju i veličinu).</li><li><b>Nekoliko skupova podataka</b>: kategorije su odvojene zarezima, vrijednosti svakog skupa su popis brojeva odvojenih zarezima; u kombiniranom se svaki skup postavlja na stupac ili liniju.</li><li><b>Kutijasti / violinski</b>: popis brojeva odvojenih zarezima u polju vrijednosti.</li><li><b>Toplinska karta</b>: X, Y (kategorije) i vrijednost.</li><li><b>Sankey</b>: od, do i količina toka.</li><li><b>Kartogram</b>: država se bira s padajućeg popisa (nazivi na jeziku sučelja), plus vrijednost.</li><li><b>Stupci s prikazom pogreške</b>: Oznaka, Vrijednost, Pogreška.</li><li><b>Svijećnjak / OHLC</b>: Datum, O/H/L/C.</li><li><b>Lijevak</b>: Oznaka, Vrijednost.</li><li><b>Vennov</b>: Skupovi (odvojeni zarezom), Vrijednost.</li><li><b>Graf (mreža)</b>: Čvorovi (odvojeni zarezom), Od/Do.</li><li><b>Mjerač</b>: Vrijednost, Maks.</li><li>Tip <b>Funkcija</b> crta y = f(x). Unesite izraz — npr. <code>sin(x)</code>, <code>x^2</code>, <code>sqrt(x)</code> — raspon X (min i maks) i broj točaka. Funkcija izračunava izraz i crta krivulju; formula se također prikazuje na popisu podataka ispod grafikona.</li></ul>"
+  ],
+  [
+   "Izvoz",
+   "Gumb „Izvoz“ otvara prozor: naziv datoteke, format (PNG, JPEG, WebP, AVIF, GIF, BMP, TIFF, ICO, SVG ili PDF), širina i visina u pikselima (prazno = trenutna veličina grafikona) i „Uključi podatke“, koje dodaje popis podataka ispod grafikona. Gumbi ispod preuzimaju sliku, ispisuju je (u dijalogu ispisa može se spremiti i PDF) ili spremaju projekt u datoteku .json sa svim postavkama."
+  ],
+  [
+   "Uvoz i projekt",
+   "Gumb „Uvoz“ otvara prozor: odaberite datoteku projekta .json i ona se odmah učitava sa svim podacima i postavkama. „Vrati nespremljeni rad“ vraća rad koji je preglednik automatski spremio."
+  ],
+  [
+   "Podaci iz tablice (CSV)",
+   "Ispod obrasca podataka pritisnite „Učitaj tablicu (CSV)” i odaberite CSV datoteku ili pošaljite tablicu ovamo iz druge aplikacije. Stupci idu redom obrasca (na primjer oznaka i vrijednost); redak zaglavlja se preskače. Razdjelnik: zarez, točka-zarez ili tabulator. Poništava se jednim korakom."
+  ],
+  [
+   "Tipkovni prečaci",
+   "Ctrl/Cmd+Z — poništi; Ctrl/Cmd+Y ili Ctrl/Cmd+Shift+Z — ponovi; Ctrl/Cmd+S — prozor izvoza; Ctrl/Cmd+O — prozor uvoza; Ctrl/Cmd+J — dnevnik. U tekstnim poljima Ctrl+Z i Ctrl+Y kao i obično poništavaju i ponavljaju upis."
+  ],
+  [
+   "Poništavanje i zapisnik",
+   "<ul><li><b>Poništi / Ponovi</b>: vraćanje promjena podataka i postavki naprijed-natrag.</li><li><b>Zapisnik</b>: čuva radnje, savjete i pogreške; može se očistiti.</li></ul>"
+  ],
+  [
+   "Napredno",
+   "<p>Odjeljak «Napredno» iznad tablice objedinjuje neobavezne postavke: podnaslov; zaglađivanje, stepenaste, isprekidane i ispunjene linije; složena i logaritamska os Y; decimacija; položaj legende; veličina točke i debljina linije; trajanje i ublažavanje animacije; te efekti na zahtjev — oznake, zumiranje/pomicanje, bilješke, linija trenda i nišan. U kombiniranim i višestrukim grafikonima svaki skup može koristiti lijevu ili desnu os Y. Svaka opcija pojavljuje se samo za odgovarajuće tipove.</p>"
+  ]
+ ]
+}

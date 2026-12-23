@@ -1,0 +1,40 @@
+{
+ "sections": [
+  [
+   "Memulai",
+   "Pratinjau ada di kanan (di atas pada ponsel) dan digambar ulang setiap ada perubahan; semua pengaturan ada di kartu “Pengaturan grafik” di kiri (di bawah pada ponsel). Pilih jenis grafik, isi judul dan nama set data, lengkapi tabel data, lalu buka “Ekspor” untuk mengunduh gambar atau menyimpan proyek."
+  ],
+  [
+   "Jenis bagan",
+   "<p>Ada 29 jenis, dikelompokkan menurut cara memasukkan datanya:</p><ul><li><b>Label / nilai</b>: batang, garis, area, batang horizontal, lingkaran, donat, radar, area polar, awan kata.</li><li><b>Titik X / Y</b>: sebar (X, Y), gelembung (X, Y, ukuran).</li><li><b>Beberapa kumpulan data</b>: bertumpuk, berkelompok, multi-garis, kombinasi (setiap kumpulan berupa batang atau garis).</li><li><b>Kategori dan daftar nilai</b>: diagram kotak, biola.</li><li><b>Hierarki</b>: peta pohon (label, nilai, grup).</li><li><b>Kisi</b>: peta panas (X, Y, nilai).</li><li><b>Aliran</b>: sankey (dari, ke, aliran).</li><li><b>Peta</b>: koroplet (negara dipilih dari daftar, nilai).</li><li><b>Batang dengan galat</b></li><li><b>Candlestick / OHLC</b></li><li><b>Corong</b></li><li><b>Venn</b></li><li><b>Graf (jaringan)</b></li><li><b>Pengukur</b></li><li><b>Fungsi</b> (y = f(x))</li></ul>"
+  ],
+  [
+   "Memasukkan data",
+   "<p>Tabel data menyesuaikan dengan jenis yang dipilih. «Tambah baris» menambah entri, tanda silang menghapus satu.</p><ul><li><b>Label / nilai</b>: sebuah label dan sebuah angka.</li><li><b>Titik</b>: X dan Y (gelembung juga punya ukuran).</li><li><b>Beberapa kumpulan data</b>: kategori dipisahkan koma, nilai tiap kumpulan berupa daftar angka dipisahkan koma; pada kombinasi setiap kumpulan diatur ke batang atau garis.</li><li><b>Kotak / biola</b>: daftar angka dipisahkan koma pada bidang nilai.</li><li><b>Peta panas</b>: X, Y (kategori) dan sebuah nilai.</li><li><b>Sankey</b>: dari, ke, dan jumlah aliran.</li><li><b>Koroplet</b>: negara dipilih dari daftar tarik-turun (nama dalam bahasa antarmuka), plus sebuah nilai.</li><li><b>Batang dengan galat</b>: Label, Nilai, Galat.</li><li><b>Candlestick / OHLC</b>: Tanggal, O/H/L/C.</li><li><b>Corong</b>: Label, Nilai.</li><li><b>Venn</b>: Himpunan (dipisah koma), Nilai.</li><li><b>Graf (jaringan)</b>: Simpul (dipisah koma), Dari/Ke.</li><li><b>Pengukur</b>: Nilai, Maks.</li><li>Tipe <b>Fungsi</b> menggambar y = f(x). Masukkan ekspresi — mis. <code>sin(x)</code>, <code>x^2</code>, <code>sqrt(x)</code> — rentang X (min dan maks) dan jumlah titik. Fungsi mengevaluasi ekspresi dan menggambar kurva; rumus juga tampil di daftar data di bawah grafik.</li></ul>"
+  ],
+  [
+   "Ekspor",
+   "Tombol “Ekspor” membuka jendela: nama file, format (PNG, JPEG, WebP, AVIF, GIF, BMP, TIFF, ICO, SVG, atau PDF), lebar dan tinggi dalam piksel (kosong = ukuran grafik saat ini), dan “Sertakan data”, yang menambahkan daftar data di bawah grafik. Tombol di bawahnya mengunduh gambar, mencetaknya (dialog cetak juga bisa menyimpan PDF), atau menyimpan proyek ke file .json beserta semua pengaturan."
+  ],
+  [
+   "Impor dan proyek",
+   "Tombol “Impor” membuka jendela: pilih file proyek .json dan file itu langsung dimuat beserta semua data dan pengaturannya. “Pulihkan pekerjaan yang belum disimpan” mengembalikan pekerjaan yang disimpan otomatis oleh peramban."
+  ],
+  [
+   "Data dari tabel (CSV)",
+   "Di bawah formulir data tekan “Muat tabel (CSV)” dan pilih berkas CSV, atau kirim tabel ke sini dari aplikasi lain. Kolom mengikuti urutan formulir (misalnya label dan nilai); baris judul dilewati. Pemisah: koma, titik koma, atau tab. Dibatalkan dengan satu langkah."
+  ],
+  [
+   "Pintasan keyboard",
+   "Ctrl/Cmd+Z — urungkan; Ctrl/Cmd+Y atau Ctrl/Cmd+Shift+Z — ulangi; Ctrl/Cmd+S — jendela ekspor; Ctrl/Cmd+O — jendela impor; Ctrl/Cmd+J — jurnal. Di kolom teks, Ctrl+Z dan Ctrl+Y mengurungkan dan mengulangi ketikan seperti biasa."
+  ],
+  [
+   "Urungkan dan log",
+   "<ul><li><b>Urungkan / Ulangi</b>: memundurkan dan memajukan perubahan data dan pengaturan.</li><li><b>Log</b>: menyimpan tindakan, petunjuk, dan kesalahan; dapat dibersihkan.</li></ul>"
+  ],
+  [
+   "Lanjutan",
+   "<p>Bagian «Lanjutan» di atas tabel mengelompokkan pengaturan opsional: subjudul; penghalusan, garis bertingkat, putus-putus dan terisi; sumbu Y bertumpuk dan logaritmik; desimasi; posisi legenda; ukuran titik dan ketebalan garis; durasi dan pelancaran animasi; serta efek sesuai permintaan — label, zoom/geser, anotasi, garis tren dan garis bidik. Pada grafik kombinasi dan multi, setiap kumpulan dapat memakai sumbu Y kiri atau kanan. Setiap opsi muncul hanya untuk tipe yang sesuai.</p>"
+  ]
+ ]
+}

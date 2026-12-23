@@ -1,0 +1,40 @@
+{
+ "sections": [
+  [
+   "Začínáme",
+   "Náhled je vpravo (na telefonu nahoře) a překreslí se při každé změně; všechna nastavení jsou v kartě „Nastavení grafu“ vlevo (na telefonu dole). Zvolte typ grafu, zadejte nadpis a název datové řady, vyplňte tabulku dat a pak otevřete „Export“, abyste stáhli obrázek nebo uložili projekt."
+  ],
+  [
+   "Typy grafů",
+   "<p>Existuje 29 typů, seskupených podle způsobu zadávání dat:</p><ul><li><b>Popisek / hodnota</b>: sloupcový, čárový, plošný, vodorovný sloupcový, koláčový, prstencový, paprskový, polární plocha, mrak slov.</li><li><b>Body X / Y</b>: bodový (X, Y), bublinový (X, Y, velikost).</li><li><b>Více datových sad</b>: skládaný, seskupený, víceřádkový, kombinovaný (každá sada je sloupec nebo čára).</li><li><b>Kategorie a seznam hodnot</b>: krabicový graf, houslový.</li><li><b>Hierarchie</b>: treemap (popisek, hodnota, skupina).</li><li><b>Mřížka</b>: teplotní mapa (X, Y, hodnota).</li><li><b>Toky</b>: sankey (z, do, tok).</li><li><b>Mapa</b>: kartogram (země vybraná ze seznamu, hodnota).</li><li><b>Sloupce s chybovými úsečkami</b></li><li><b>Svíčkový / OHLC</b></li><li><b>Trychtýř</b></li><li><b>Vennův</b></li><li><b>Graf (síť)</b></li><li><b>Měřidlo</b></li><li><b>Funkce</b> (y = f(x))</li></ul>"
+  ],
+  [
+   "Zadávání dat",
+   "<p>Tabulka dat se přizpůsobuje zvolenému typu. «Přidat řádek» přidá záznam, křížek jej odstraní.</p><ul><li><b>Popisek / hodnota</b>: popisek a číslo.</li><li><b>Body</b>: X a Y (bubliny mají i velikost).</li><li><b>Více datových sad</b>: kategorie oddělené čárkami, hodnoty každé sady jsou seznam čísel oddělených čárkami; v kombinovaném se každá sada nastaví na sloupec nebo čáru.</li><li><b>Krabicový / houslový</b>: seznam čísel oddělených čárkami v poli hodnot.</li><li><b>Teplotní mapa</b>: X, Y (kategorie) a hodnota.</li><li><b>Sankey</b>: z, do a velikost toku.</li><li><b>Kartogram</b>: země se vybírá z rozbalovacího seznamu (názvy v jazyce rozhraní), plus hodnota.</li><li><b>Sloupce s chybovými úsečkami</b>: Popisek, Hodnota, Chyba.</li><li><b>Svíčkový / OHLC</b>: Datum, O/H/L/C.</li><li><b>Trychtýř</b>: Popisek, Hodnota.</li><li><b>Vennův</b>: Množiny (oddělené čárkou), Hodnota.</li><li><b>Graf (síť)</b>: Uzly (oddělené čárkou), Z/Do.</li><li><b>Měřidlo</b>: Hodnota, Max.</li><li>Typ <b>Funkce</b> vykreslí y = f(x). Zadejte výraz — např. <code>sin(x)</code>, <code>x^2</code>, <code>sqrt(x)</code> — rozsah X (min a max) a počet bodů. Funkce vyhodnotí výraz a nakreslí křivku; vzorec se také zobrazí v seznamu dat pod grafem.</li></ul>"
+  ],
+  [
+   "Export",
+   "Tlačítko „Export“ otevře okno: název souboru, formát (PNG, JPEG, WebP, AVIF, GIF, BMP, TIFF, ICO, SVG nebo PDF), šířka a výška v pixelech (prázdné = aktuální velikost grafu) a „Zahrnout data“, které přidá seznam dat pod graf. Tlačítka níže stáhnou obrázek, vytisknou ho (v dialogu tisku lze uložit i PDF) nebo uloží projekt do souboru .json se všemi nastaveními."
+  ],
+  [
+   "Import a projekt",
+   "Tlačítko „Import“ otevře okno: vyberte soubor projektu .json a hned se načte se všemi daty a nastaveními. „Obnovit neuloženou práci“ vrátí práci, kterou prohlížeč uložil automaticky."
+  ],
+  [
+   "Data z tabulky (CSV)",
+   "Pod formulářem dat stiskněte „Načíst tabulku (CSV)“ a vyberte soubor CSV, nebo sem pošlete tabulku z jiné aplikace. Sloupce jdou v pořadí formuláře (například popisek a hodnota); řádek záhlaví se přeskočí. Oddělovač: čárka, středník nebo tabulátor. Vrátí se jedním krokem."
+  ],
+  [
+   "Klávesové zkratky",
+   "Ctrl/Cmd+Z — zpět; Ctrl/Cmd+Y nebo Ctrl/Cmd+Shift+Z — znovu; Ctrl/Cmd+S — okno exportu; Ctrl/Cmd+O — okno importu; Ctrl/Cmd+J — deník. V textových polích Ctrl+Z a Ctrl+Y jako obvykle vracejí a opakují psaní."
+  ],
+  [
+   "Zpět a deník",
+   "<ul><li><b>Zpět / Znovu</b>: vracení změn dat a nastavení tam a zpět.</li><li><b>Deník</b>: uchovává akce, tipy a chyby; lze jej vymazat.</li></ul>"
+  ],
+  [
+   "Pokročilé",
+   "<p>Sekce «Pokročilé» nad tabulkou sdružuje volitelná nastavení: podtitul; vyhlazení, schodovité, čárkované a vyplněné čáry; skládaná a logaritmická osa Y; decimace; pozice legendy; velikost bodu a tloušťka čáry; délka a průběh animace; a efekty na vyžádání — popisky, přiblížení/posun, anotace, trendová čára a nitkový kříž. V kombinovaných a vícenásobných grafech může každá řada použít levou nebo pravou osu Y. Každá volba se zobrazí jen pro odpovídající typy.</p>"
+  ]
+ ]
+}

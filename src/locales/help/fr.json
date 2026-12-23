@@ -1,0 +1,40 @@
+{
+ "sections": [
+  [
+   "Pour commencer",
+   "L’aperçu est à droite (en haut sur un téléphone) et se redessine à chaque changement ; tous les réglages sont dans la carte « Paramètres du graphique » à gauche (en bas sur un téléphone). Choisissez un type de graphique, saisissez un titre et un nom de série, remplissez le tableau de données, puis ouvrez « Exporter » pour télécharger l’image ou enregistrer le projet."
+  ],
+  [
+   "Types de graphiques",
+   "<p>Il existe 29 types, regroupés selon la manière de saisir les données :</p><ul><li><b>Libellé / valeur</b> : barres, ligne, aire, barres horizontales, secteurs, anneau, radar, aire polaire, nuage de mots.</li><li><b>Points X / Y</b> : nuage de points (X, Y), bulles (X, Y, taille).</li><li><b>Plusieurs jeux de données</b> : empilé, groupé, multi-lignes, combiné (chaque jeu est une barre ou une ligne).</li><li><b>Catégorie et liste de valeurs</b> : boîte à moustaches, violon.</li><li><b>Hiérarchie</b> : treemap (libellé, valeur, groupe).</li><li><b>Grille</b> : carte de chaleur (X, Y, valeur).</li><li><b>Flux</b> : sankey (de, vers, flux).</li><li><b>Carte</b> : choroplèthe (pays choisi dans une liste, valeur).</li><li><b>Barres avec barres d'erreur</b></li><li><b>Chandeliers / OHLC</b></li><li><b>Entonnoir</b></li><li><b>Venn</b></li><li><b>Graphe (réseau)</b></li><li><b>Jauge</b></li><li><b>Fonction</b> (y = f(x))</li></ul>"
+  ],
+  [
+   "Saisie des données",
+   "<p>Le tableau de données s’adapte au type choisi. « Ajouter une ligne » ajoute une entrée, la croix en supprime une.</p><ul><li><b>Libellé / valeur</b> : un libellé et un nombre.</li><li><b>Points</b> : X et Y (les bulles ont aussi une taille).</li><li><b>Plusieurs jeux de données</b> : les catégories sont séparées par des virgules, les valeurs de chaque jeu forment une liste de nombres séparés par des virgules ; en mode combiné, chaque jeu est réglé sur barre ou ligne.</li><li><b>Boîte / violon</b> : une liste de nombres séparés par des virgules dans le champ des valeurs.</li><li><b>Carte de chaleur</b> : X, Y (catégories) et une valeur.</li><li><b>Sankey</b> : de, vers et la quantité du flux.</li><li><b>Choroplèthe</b> : le pays est choisi dans une liste déroulante (noms dans la langue de l’interface), plus une valeur.</li><li><b>Barres avec barres d'erreur</b>: Libellé, Valeur, Erreur.</li><li><b>Chandeliers / OHLC</b>: Date, O/H/L/C.</li><li><b>Entonnoir</b>: Libellé, Valeur.</li><li><b>Venn</b>: Ensembles (séparés par virgule), Valeur.</li><li><b>Graphe (réseau)</b>: Nœuds (séparés par virgule), De/Vers.</li><li><b>Jauge</b>: Valeur, Max.</li><li>Le type <b>Fonction</b> trace y = f(x). Saisissez une expression — par ex. <code>sin(x)</code>, <code>x^2</code>, <code>sqrt(x)</code> — la plage X (min et max) et le nombre de points. Fonction évalue l'expression et trace la courbe ; la formule apparaît aussi dans la liste de données sous le graphique.</li></ul>"
+  ],
+  [
+   "Exporter",
+   "Le bouton « Exporter » ouvre une fenêtre : nom du fichier, format (PNG, JPEG, WebP, AVIF, GIF, BMP, TIFF, ICO, SVG ou PDF), largeur et hauteur en pixels (vide = taille actuelle du graphique) et « Inclure les données », qui ajoute la liste des données sous le graphique. Les boutons en dessous téléchargent l'image, l'impriment (la boîte d'impression permet aussi d'enregistrer un PDF) ou enregistrent le projet dans un fichier .json avec tous les réglages."
+  ],
+  [
+   "Import et projet",
+   "Le bouton « Importer » ouvre une fenêtre : choisissez un fichier de projet .json, il est chargé aussitôt avec toutes ses données et ses réglages. « Restaurer le travail non enregistré » récupère le travail que le navigateur a enregistré automatiquement."
+  ],
+  [
+   "Données d’un tableau (CSV)",
+   "Sous le formulaire de données, appuyez sur « Charger un tableau (CSV) » et choisissez un fichier CSV, ou envoyez un tableau ici depuis une autre application. Les colonnes suivent l’ordre du formulaire (par ex. libellé, valeur) ; une ligne d’en-tête est ignorée. Séparateur : virgule, point-virgule ou tabulation. Une étape l’annule."
+  ],
+  [
+   "Raccourcis clavier",
+   "Ctrl/Cmd+Z — annuler ; Ctrl/Cmd+Y ou Ctrl/Cmd+Maj+Z — rétablir ; Ctrl/Cmd+S — fenêtre d'export ; Ctrl/Cmd+O — fenêtre d'import ; Ctrl/Cmd+J — journal. Dans les champs de texte, Ctrl+Z et Ctrl+Y annulent et rétablissent la saisie comme d'habitude."
+  ],
+  [
+   "Annulation et journal",
+   "<ul><li><b>Annuler / Rétablir</b> : revenir en arrière ou en avant sur les modifications des données et des paramètres.</li><li><b>Journal</b> : conserve les actions, les conseils et les erreurs ; il peut être effacé.</li></ul>"
+  ],
+  [
+   "Avancé",
+   "<p>La section « Avancé » au-dessus du tableau regroupe des options facultatives : sous-titre ; lissage, lignes en escalier, pointillées et remplies ; axe Y empilé et logarithmique ; décimation ; position de la légende ; taille des points et épaisseur de ligne ; durée et accélération de l'animation ; et des effets à la demande — étiquettes, zoom/déplacement, annotations, ligne de tendance et réticule. Dans les graphiques combinés et multi, chaque jeu de données peut utiliser l'axe Y gauche ou droit. Chaque option n'apparaît que pour les types concernés.</p>"
+  ]
+ ]
+}

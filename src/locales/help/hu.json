@@ -1,0 +1,40 @@
+{
+ "sections": [
+  [
+   "Első lépések",
+   "Az előnézet jobb oldalon van (telefonon felül), és minden változáskor újrarajzolódik; minden beállítás a bal oldali „Diagram beállításai” kártyán van (telefonon alul). Válasszon diagramtípust, adjon meg címet és adatsornevet, töltse ki az adattáblát, majd nyissa meg az „Exportálás” ablakot a kép letöltéséhez vagy a projekt mentéséhez."
+  ],
+  [
+   "Diagramtípusok",
+   "<p>29 típus van, az adatbevitel módja szerint csoportosítva:</p><ul><li><b>Címke / érték</b>: oszlop, vonal, terület, vízszintes oszlop, kör, gyűrű, radar, poláris terület, szófelhő.</li><li><b>X / Y pontok</b>: pontdiagram (X, Y), buborék (X, Y, méret).</li><li><b>Több adatsor</b>: halmozott, csoportosított, többvonalas, kombinált (minden adatsor oszlop vagy vonal).</li><li><b>Kategória és értéklista</b>: dobozdiagram, hegedű.</li><li><b>Hierarchia</b>: treemap (címke, érték, csoport).</li><li><b>Rács</b>: hőtérkép (X, Y, érték).</li><li><b>Áramlások</b>: sankey (honnan, hová, áramlás).</li><li><b>Térkép</b>: kartogram (listából választott ország, érték).</li><li><b>Oszlopok hibasávokkal</b></li><li><b>Gyertya / OHLC</b></li><li><b>Tölcsér</b></li><li><b>Venn</b></li><li><b>Gráf (hálózat)</b></li><li><b>Mérőóra</b></li><li><b>Függvény</b> (y = f(x))</li></ul>"
+  ],
+  [
+   "Adatbevitel",
+   "<p>Az adattáblázat a választott típushoz igazodik. A «Sor hozzáadása» bejegyzést ad hozzá, a kereszt eltávolít egyet.</p><ul><li><b>Címke / érték</b>: egy címke és egy szám.</li><li><b>Pontok</b>: X és Y (a buboréknak mérete is van).</li><li><b>Több adatsor</b>: a kategóriák vesszővel elválasztva, minden adatsor értékei vesszővel elválasztott számlista; a kombináltnál minden adatsor oszlopra vagy vonalra állítható.</li><li><b>Doboz / hegedű</b>: vesszővel elválasztott számlista az értékmezőben.</li><li><b>Hőtérkép</b>: X, Y (kategóriák) és egy érték.</li><li><b>Sankey</b>: honnan, hová és az áramlás mennyisége.</li><li><b>Kartogram</b>: az ország egy legördülő listából választható (nevek a felület nyelvén), plusz egy érték.</li><li><b>Oszlopok hibasávokkal</b>: Címke, Érték, Hiba.</li><li><b>Gyertya / OHLC</b>: Dátum, O/H/L/C.</li><li><b>Tölcsér</b>: Címke, Érték.</li><li><b>Venn</b>: Halmazok (vesszővel), Érték.</li><li><b>Gráf (hálózat)</b>: Csomópontok (vesszővel), Honnan/Hová.</li><li><b>Mérőóra</b>: Érték, Max.</li><li>A <b>Függvény</b> típus az y = f(x) grafikont rajzolja. Adjon meg egy kifejezést — pl. <code>sin(x)</code>, <code>x^2</code>, <code>sqrt(x)</code> —, az X tartományt (min és max) és a pontok számát. A Függvény kiértékeli a kifejezést és megrajzolja a görbét; a képlet a diagram alatti adatlistában is megjelenik.</li></ul>"
+  ],
+  [
+   "Exportálás",
+   "A „Exportálás” gomb ablakot nyit: fájlnév, formátum (PNG, JPEG, WebP, AVIF, GIF, BMP, TIFF, ICO, SVG vagy PDF), szélesség és magasság pixelben (üresen = a diagram jelenlegi mérete) és „Adatok mellékelése”, amely az adatlistát a diagram alá teszi. Az alatta lévő gombok letöltik a képet, kinyomtatják (a nyomtatási ablakban PDF is menthető), vagy az összes beállítással együtt .json fájlba mentik a projektet."
+  ],
+  [
+   "Importálás és projekt",
+   "Az „Importálás” gomb ablakot nyit: válasszon egy .json projektfájlt, és az azonnal betöltődik minden adatával és beállításával. Az „Nem mentett munka visszaállítása” visszahozza a munkát, amelyet a böngésző automatikusan mentett."
+  ],
+  [
+   "Adatok táblázatból (CSV)",
+   "Az adatűrlap alatt nyomja meg: „Táblázat betöltése (CSV)”, és válasszon CSV-fájlt, vagy küldjön ide táblázatot egy másik alkalmazásból. Az oszlopok az űrlap sorrendjét követik (például felirat és érték); a fejlécsort kihagyja. Elválasztó: vessző, pontosvessző vagy tabulátor. Egy lépéssel visszavonható."
+  ],
+  [
+   "Billentyűparancsok",
+   "Ctrl/Cmd+Z — visszavonás; Ctrl/Cmd+Y vagy Ctrl/Cmd+Shift+Z — újra; Ctrl/Cmd+S — exportálás ablak; Ctrl/Cmd+O — importálás ablak; Ctrl/Cmd+J — napló. Szövegmezőkben a Ctrl+Z és a Ctrl+Y a szokásos módon visszavonja és megismétli a gépelést."
+  ],
+  [
+   "Visszavonás és napló",
+   "<ul><li><b>Visszavonás / Újra</b>: az adat- és beállításváltozások előre-hátra léptetése.</li><li><b>Napló</b>: műveleteket, tippeket és hibákat tárol; törölhető.</li></ul>"
+  ],
+  [
+   "Speciális",
+   "<p>A táblázat feletti «Speciális» szakasz opcionális beállításokat fog össze: alcím; vonalsimítás, lépcsős, szaggatott és kitöltött vonalak; halmozott és logaritmikus Y tengely; decimálás; jelmagyarázat helye; pontméret és vonalvastagság; animáció időtartama és átmenete; valamint igény szerinti effektek — címkék, nagyítás/pásztázás, jegyzetek, trendvonal és szálkereszt. Kombinált és többszörös diagramokban minden adatsor a bal vagy jobb Y tengelyt használhatja. Minden beállítás csak a megfelelő típusoknál jelenik meg.</p>"
+  ]
+ ]
+}

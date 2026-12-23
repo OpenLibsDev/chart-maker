@@ -1,0 +1,40 @@
+{
+ "sections": [
+  [
+   "Primers passos",
+   "La previsualització és a la dreta (a dalt en un telèfon) i es redibuixa amb cada canvi; tots els paràmetres són a la targeta «Paràmetres del gràfic» a l’esquerra (a baix en un telèfon). Trieu un tipus de gràfic, escriviu un títol i un nom de sèrie, ompliu la taula de dades i obriu «Exporta» per baixar la imatge o desar el projecte."
+  ],
+  [
+   "Tipus de gràfics",
+   "<p>Hi ha 29 tipus, agrupats segons com s’introdueixen les dades:</p><ul><li><b>Etiqueta / valor</b>: barres, línia, àrea, barres horitzontals, circular, anell, radar, àrea polar, núvol de paraules.</li><li><b>Punts X / Y</b>: dispersió (X, Y), bombolles (X, Y, mida).</li><li><b>Diversos conjunts de dades</b>: apilades, agrupades, multilínia, combinat (cada conjunt és una barra o una línia).</li><li><b>Categoria i llista de valors</b>: diagrama de caixa, violí.</li><li><b>Jerarquia</b>: treemap (etiqueta, valor, grup).</li><li><b>Graella</b>: mapa de calor (X, Y, valor).</li><li><b>Fluxos</b>: sankey (des de, cap a, flux).</li><li><b>Mapa</b>: coroplètic (país triat d’una llista, valor).</li><li><b>Barres amb barres d'error</b></li><li><b>Espelmes / OHLC</b></li><li><b>Embut</b></li><li><b>Venn</b></li><li><b>Graf (xarxa)</b></li><li><b>Indicador</b></li><li><b>Funció</b> (y = f(x))</li></ul>"
+  ],
+  [
+   "Introducció de dades",
+   "<p>La taula de dades s’adapta al tipus triat. «Afegeix fila» afegeix una entrada, la creu n’elimina una.</p><ul><li><b>Etiqueta / valor</b>: una etiqueta i un número.</li><li><b>Punts</b>: X i Y (les bombolles també tenen mida).</li><li><b>Diversos conjunts de dades</b>: les categories se separen per comes, els valors de cada conjunt són una llista de números separats per comes; en el combinat cada conjunt s’ajusta a barra o línia.</li><li><b>Caixa / violí</b>: una llista de números separats per comes al camp de valors.</li><li><b>Mapa de calor</b>: X, Y (categories) i un valor.</li><li><b>Sankey</b>: des de, cap a i la quantitat del flux.</li><li><b>Coroplètic</b>: el país es tria d’una llista desplegable (noms en l’idioma de la interfície), més un valor.</li><li><b>Barres amb barres d'error</b>: Etiqueta, Valor, Error.</li><li><b>Espelmes / OHLC</b>: Data, O/H/L/C.</li><li><b>Embut</b>: Etiqueta, Valor.</li><li><b>Venn</b>: Conjunts (separats per coma), Valor.</li><li><b>Graf (xarxa)</b>: Nodes (separats per coma), Des de/Cap a.</li><li><b>Indicador</b>: Valor, Màx.</li><li>El tipus <b>Funció</b> dibuixa y = f(x). Introduïu una expressió — p. ex. <code>sin(x)</code>, <code>x^2</code>, <code>sqrt(x)</code> — l'interval X (mín i màx) i el nombre de punts. Funció avalua l'expressió i dibuixa la corba; la fórmula també apareix a la llista de dades sota el gràfic.</li></ul>"
+  ],
+  [
+   "Exporta",
+   "El botó «Exporta» obre una finestra: nom del fitxer, format (PNG, JPEG, WebP, AVIF, GIF, BMP, TIFF, ICO, SVG o PDF), amplada i alçada en píxels (buit = mida actual del gràfic) i «Inclou les dades», que afegeix la llista de dades sota el gràfic. Els botons de sota descarreguen la imatge, la imprimeixen (el diàleg d'impressió també pot desar un PDF) o desen el projecte en un fitxer .json amb tots els ajustos."
+  ],
+  [
+   "Importació i projecte",
+   "El botó «Importa» obre una finestra: trieu un fitxer de projecte .json i es carrega de seguida amb totes les dades i els ajustos. «Restaura el treball no desat» recupera la feina que el navegador va desar automàticament."
+  ],
+  [
+   "Dades d’una taula (CSV)",
+   "Sota el formulari de dades premeu «Carrega una taula (CSV)» i trieu un fitxer CSV, o envieu aquí una taula des d’una altra aplicació. Les columnes segueixen l’ordre del formulari (per exemple, etiqueta i valor); la fila de capçalera s’omet. Separador: coma, punt i coma o tabulació. Es desfà en un pas."
+  ],
+  [
+   "Dreceres de teclat",
+   "Ctrl/Cmd+Z — desfer; Ctrl/Cmd+Y o Ctrl/Cmd+Maj+Z — refer; Ctrl/Cmd+S — finestra d'exportació; Ctrl/Cmd+O — finestra d'importació; Ctrl/Cmd+J — registre. Als camps de text Ctrl+Z i Ctrl+Y desfan i refan l'escriptura com sempre."
+  ],
+  [
+   "Desfés i registre",
+   "<ul><li><b>Desfés / Refés</b>: torna enrere i endavant en els canvis de dades i configuració.</li><li><b>Registre</b>: guarda accions, avisos i errors; es pot netejar.</li></ul>"
+  ],
+  [
+   "Avançat",
+   "<p>La secció «Avançat» sobre la taula agrupa opcions opcionals: subtítol; suavitzat, línies esglaonades, discontínues i emplenades; eix Y apilat i logarítmic; delmat; posició de la llegenda; mida del punt i gruix de línia; durada i suavitzat de l'animació; i efectes sota demanda — etiquetes, zoom/desplaçament, anotacions, línia de tendència i retícula. En gràfics combinats i múltiples cada conjunt pot usar l'eix Y esquerre o dret. Cada opció apareix només per als tipus aplicables.</p>"
+  ]
+ ]
+}

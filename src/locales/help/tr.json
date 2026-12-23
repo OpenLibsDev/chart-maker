@@ -1,0 +1,40 @@
+{
+ "sections": [
+  [
+   "Başlarken",
+   "Önizleme sağda (telefonda üstte) ve her değişiklikte yeniden çizilir; tüm ayarlar soldaki «Grafik ayarları» kartındadır (telefonda altta). Bir grafik türü seçin, başlık ve veri kümesi adı girin, veri tablosunu doldurun, ardından görüntüyü indirmek veya projeyi kaydetmek için «Dışa aktar»ı açın."
+  ],
+  [
+   "Grafik türleri",
+   "<p>Verilerinin girilme biçimine göre gruplanmış 29 tür vardır:</p><ul><li><b>Etiket / değer</b>: çubuk, çizgi, alan, yatay çubuk, pasta, halka, radar, kutupsal alan, kelime bulutu.</li><li><b>X / Y noktaları</b>: dağılım (X, Y), kabarcık (X, Y, boyut).</li><li><b>Birden çok veri kümesi</b>: yığılmış, gruplu, çoklu çizgi, bileşik (her küme bir çubuk veya çizgidir).</li><li><b>Kategori ve değer listesi</b>: kutu grafiği, keman.</li><li><b>Hiyerarşi</b>: ağaç haritası (etiket, değer, grup).</li><li><b>Izgara</b>: ısı haritası (X, Y, değer).</li><li><b>Akışlar</b>: sankey (kaynak, hedef, akış).</li><li><b>Harita</b>: koroplet (listeden seçilen ülke, değer).</li><li><b>Hata çubuklu sütun</b></li><li><b>Mum / OHLC</b></li><li><b>Huni</b></li><li><b>Venn</b></li><li><b>Grafik (ağ)</b></li><li><b>Gösterge</b></li><li><b>Fonksiyon</b> (y = f(x))</li></ul>"
+  ],
+  [
+   "Veri girişi",
+   "<p>Veri tablosu seçilen türe uyum sağlar. «Satır ekle» bir kayıt ekler, çarpı bir tanesini kaldırır.</p><ul><li><b>Etiket / değer</b>: bir etiket ve bir sayı.</li><li><b>Noktalar</b>: X ve Y (kabarcığın ayrıca boyutu vardır).</li><li><b>Birden çok veri kümesi</b>: kategoriler virgülle ayrılır, her kümenin değerleri virgülle ayrılmış bir sayı listesidir; bileşikte her küme çubuk veya çizgi olarak ayarlanır.</li><li><b>Kutu / keman</b>: değer alanında virgülle ayrılmış bir sayı listesi.</li><li><b>Isı haritası</b>: X, Y (kategoriler) ve bir değer.</li><li><b>Sankey</b>: kaynak, hedef ve akış miktarı.</li><li><b>Koroplet</b>: ülke bir açılır listeden seçilir (adlar arayüz dilinde), artı bir değer.</li><li><b>Hata çubuklu sütun</b>: Etiket, Değer, Hata.</li><li><b>Mum / OHLC</b>: Tarih, O/H/L/C.</li><li><b>Huni</b>: Etiket, Değer.</li><li><b>Venn</b>: Kümeler (virgülle), Değer.</li><li><b>Grafik (ağ)</b>: Düğümler (virgülle), Kaynak/Hedef.</li><li><b>Gösterge</b>: Değer, Maks.</li><li><b>Fonksiyon</b> türü y = f(x) çizer. Bir ifade girin — örn. <code>sin(x)</code>, <code>x^2</code>, <code>sqrt(x)</code> — X aralığı (min ve maks) ve nokta sayısı. Fonksiyon ifadeyi değerlendirir ve eğriyi çizer; formül ayrıca grafiğin altındaki veri listesinde görünür.</li></ul>"
+  ],
+  [
+   "Dışa aktar",
+   "“Dışa aktar” düğmesi bir pencere açar: dosya adı, biçim (PNG, JPEG, WebP, AVIF, GIF, BMP, TIFF, ICO, SVG veya PDF), piksel cinsinden genişlik ve yükseklik (boş = grafiğin şu anki boyutu) ve veri listesini grafiğin altına ekleyen “Verileri dahil et”. Alttaki düğmeler resmi indirir, yazdırır (yazdırma penceresi PDF de kaydedebilir) ya da projeyi tüm ayarlarıyla bir .json dosyasına kaydeder."
+  ],
+  [
+   "İçe aktarma ve proje",
+   "“İçe aktar” düğmesi bir pencere açar: bir .json proje dosyası seçin, tüm verileri ve ayarlarıyla hemen yüklenir. “Kaydedilmemiş çalışmayı geri yükle” tarayıcının otomatik olarak kaydettiği çalışmayı geri getirir."
+  ],
+  [
+   "Tablodan veri (CSV)",
+   "Veri formunun altında “Tablo yükle (CSV)” düğmesine basın ve bir CSV dosyası seçin ya da başka bir uygulamadan buraya tablo gönderin. Sütunlar formun sırasını izler (örneğin etiket ve değer); başlık satırı atlanır. Ayırıcı: virgül, noktalı virgül veya sekme. Tek adımda geri alınır."
+  ],
+  [
+   "Klavye kısayolları",
+   "Ctrl/Cmd+Z — geri al; Ctrl/Cmd+Y veya Ctrl/Cmd+Shift+Z — yinele; Ctrl/Cmd+S — dışa aktarma penceresi; Ctrl/Cmd+O — içe aktarma penceresi; Ctrl/Cmd+J — günlük. Metin alanlarında Ctrl+Z ve Ctrl+Y her zamanki gibi yazmayı geri alır ve yineler."
+  ],
+  [
+   "Geri alma ve günlük",
+   "<ul><li><b>Geri al / Yinele</b>: veri ve ayar değişikliklerini ileri geri alın.</li><li><b>Günlük</b>: işlemleri, ipuçlarını ve hataları tutar; temizlenebilir.</li></ul>"
+  ],
+  [
+   "Gelişmiş",
+   "<p>Tablonun üstündeki «Gelişmiş» bölümü isteğe bağlı ayarları toplar: alt başlık; çizgi yumuşatma, basamaklı, kesikli ve dolgulu çizgiler; yığılmış ve logaritmik Y ekseni; seyreltme; gösterge konumu; nokta boyutu ve çizgi kalınlığı; animasyon süresi ve yumuşatma; ve istek üzerine efektler — etiketler, yakınlaştırma/kaydırma, ek açıklamalar, trend çizgisi ve artı imleç. Birleşik ve çoklu grafiklerde her veri kümesi sol veya sağ Y eksenini kullanabilir. Her seçenek yalnızca uygun türlerde görünür.</p>"
+  ]
+ ]
+}

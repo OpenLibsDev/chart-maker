@@ -28,7 +28,7 @@ const BackForge = ImageForge.Background;   // backgrounds are image-forge's job 
 const locales = {};
 
 /* ===== APP CONFIG ===== */
-const APP = { name: "Chart-Maker", version: "1.0.3" };
+const APP = { name: "Chart-Maker", version: "1.1.0" };
 
 /* Lazily-loaded optional libraries (Chart.js, mathjs, topojson, jsPDF,
    canvas2svg) — kept as module-scoped variables rather than on `window`,
@@ -167,9 +167,6 @@ function layoutFlow(mctx, lines, availW, gap) {
 function parseNums(str) {
     return String(str).split(",").map(function (s) { return Number(s.trim()); }).filter(function (n) { return !isNaN(n); });
 }
-function parseList(str) {
-    return String(str).split(",").map(function (s) { return s.trim(); }).filter(function (s) { return s.length; });
-}
 function hexToRgba(hex, a) {
     const n = parseInt(hex.slice(1), 16);
     return "rgba(" + ((n >> 16) & 255) + "," + ((n >> 8) & 255) + "," + (n & 255) + "," + a + ")";
@@ -194,11 +191,11 @@ const M49_A2 = {
 "706":"SO","710":"ZA","728":"SS","724":"ES","144":"LK","729":"SD","740":"SR","748":"SZ","752":"SE",
 "756":"CH","760":"SY","158":"TW","762":"TJ","834":"TZ","764":"TH","626":"TL","768":"TG","780":"TT",
 "788":"TN","792":"TR","795":"TM","800":"UG","804":"UA","784":"AE","826":"GB","840":"US","858":"UY",
-"860":"UZ","548":"VU","862":"VE","704":"VN","887":"YE","894":"ZM","716":"ZW","250":"FR","-99":null
+"860":"UZ","548":"VU","862":"VE","704":"VN","887":"YE","894":"ZM","716":"ZW","-99":null
 };
 function ensureGeoData() {
     if (geoData) return Promise.resolve(geoData);
-    if (!isUrl(WORLD_URL)) { setMsg(t("type_unavailable")); if (typeof console !== "undefined") console.warn("Chart-Maker: world map URL is not set. Provide it via ChartMaker.setUrls({ worldUrl: '...' })."); return Promise.reject(new Error("worldUrl not set")); }
+    if (!isUrl(WORLD_URL)) { if (typeof console !== "undefined") console.warn("Chart-Maker: world map URL is not set. Provide it via ChartMaker.setUrls({ worldUrl: '...' })."); return Promise.reject(new Error("worldUrl not set")); }
     return loadModule("geo").then(function () {
         return fetch(WORLD_URL).then(function (r) { return r.json(); }).then(function (topo) {
             geoData = topojsonLib.feature(topo, topo.objects.countries).features;
@@ -222,17 +219,6 @@ const _normCtx = (function () { try { return document.createElement("canvas").ge
 function normColor(v) {
     if (typeof v !== "string" || !_normCtx) return v;
     try { _normCtx.fillStyle = "#000000"; _normCtx.fillStyle = v; return _normCtx.fillStyle; } catch (e) { return v; }
-}
-function scaledCanvas(src, maxSide) {
-    const scale = Math.min(1, maxSide / Math.max(src.width, src.height));
-    if (scale >= 1) return src;
-    const c = document.createElement("canvas");
-    c.width = Math.round(src.width * scale);
-    c.height = Math.round(src.height * scale);
-    const cx = c.getContext("2d");
-    cx.imageSmoothingEnabled = true; cx.imageSmoothingQuality = "high";
-    cx.drawImage(src, 0, 0, c.width, c.height);
-    return c;
 }
 
 
@@ -263,6 +249,73 @@ function loadCountriesJSON(code, url) {
 }
 
 /* ===== PER-INSTANCE FACTORY ===== */
+/* ===== CSV: a table as the chart's data =====
+   dataFromCSV(text, chartType) -> { <data key>: rows } for that type's data (pure; throws an Error with .code "csv"
+   when the type takes no table: a function or a gauge). Columns in order (a header row, if any, is skipped):
+     lv: label, value | xy: x, y | xyr: x, y, r | err: label, value, error | ohlc: date, open, high, low, close
+     venn: sets, value | box: label, values… | tree: label, value, group | matrix: x, y, value | sankey: from, to, flow
+     geo: region, value | graph: from, to | multi: label, then one column per dataset (the header names them)
+   The separator is found from the first line (, ; or tab); "1,5" is a number when ; or tab separates. */
+const CSV_COLUMNS = {
+    lv: ["label", "value"], xy: ["x", "y"], xyr: ["x", "y", "r"], err: ["label", "value", "error"], ohlc: ["t", "o", "h", "l", "c"],
+    venn: ["sets", "value"], tree: ["label", "value", "group"], matrix: ["x", "y", "v"], sankey: ["from", "to", "flow"], geo: ["region", "value"]
+};
+const CSV_NUMBERS = ["value", "x", "y", "r", "error", "o", "h", "l", "c", "v", "flow"];
+function parseCSV(text) {
+    text = String(text || "").replace(/^\uFEFF/, "");
+    const first = text.split(/\r?\n/)[0] || "";
+    const sep = (first.match(/\t/g) || []).length ? "\t" : (first.match(/;/g) || []).length > (first.match(/,/g) || []).length ? ";" : ",";
+    const rows = []; let row = [], cell = "", q = false;
+    for (let i = 0; i < text.length; i++) {
+        const ch = text[i];
+        if (q) { if (ch === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else q = false; } else cell += ch; continue; }
+        if (ch === '"') q = true;
+        else if (ch === sep) { row.push(cell); cell = ""; }
+        else if (ch === "\n" || ch === "\r") { if (ch === "\r" && text[i + 1] === "\n") i++; row.push(cell); rows.push(row); row = []; cell = ""; }
+        else cell += ch;
+    }
+    if (cell !== "" || row.length) { row.push(cell); rows.push(row); }
+    return { sep: sep, rows: rows.map(function (r) { return r.map(function (c) { return c.trim(); }); }).filter(function (r) { return r.some(function (c) { return c !== ""; }); }) };
+}
+function dataFromCSV(text, chartType) {
+    const def = TYPES[chartType] || TYPES.bar, input = def.input;
+    const t = parseCSV(text), dec = t.sep !== ",";
+    const num = function (v) { const n = Number(dec ? String(v).replace(/\s/g, "").replace(",", ".") : v); return isFinite(n) && String(v).trim() !== "" ? n : NaN; };
+    let rows = t.rows;
+    const fail = function (m) { const e = new Error(m); e.code = "csv"; return e; };
+    if (!rows.length) throw fail("the table is empty");
+    if (input === "multi") {
+        const head = rows[0].slice(1).some(function (c) { return isNaN(num(c)); }) ? rows.shift() : null;
+        const n = Math.max.apply(null, rows.map(function (r) { return r.length; })) - 1;
+        if (n < 1) throw fail("the table needs a label column and at least one number column");
+        return { multi: { labels: rows.map(function (r) { return r[0]; }), datasets: Array.from({ length: n }, function (_, i) {
+            return { label: head && head[i + 1] ? head[i + 1] : "Set " + (i + 1), type: "bar", data: rows.map(function (r) { const v = num(r[i + 1]); return isNaN(v) ? 0 : v; }) };
+        }) } };
+    }
+    if (input === "graph") {
+        if (rows.length && /^(from|source)$/i.test(rows[0][0])) rows.shift();
+        const edges = rows.filter(function (r) { return r[0] && r[1]; }).map(function (r) { return { from: r[0], to: r[1] }; }), nodes = [];
+        edges.forEach(function (e) { [e.from, e.to].forEach(function (n) { if (nodes.indexOf(n) < 0) nodes.push(n); }); });
+        return { graph: { nodes: nodes, edges: edges } };
+    }
+    if (input === "box") {
+        if (rows.length && rows[0].slice(1).some(function (c) { return isNaN(num(c)); })) rows.shift();
+        return { box: rows.map(function (r) { return { label: r[0], values: r.slice(1).map(num).filter(function (v) { return !isNaN(v); }).join(",") }; }) };
+    }
+    const cols = CSV_COLUMNS[input];
+    if (!cols) throw fail("this chart type takes no table");
+    const isHead = rows[0].some(function (c, i) { return cols[i] && CSV_NUMBERS.indexOf(cols[i]) >= 0 && isNaN(num(c)); });
+    if (isHead) rows.shift();
+    const out = rows.map(function (r) {
+        const o = {};
+        cols.forEach(function (k, i) { const c = r[i] == null ? "" : r[i]; o[k] = CSV_NUMBERS.indexOf(k) >= 0 ? (isNaN(num(c)) ? 0 : num(c)) : c; });
+        return o;
+    });
+    if (!out.length) throw fail("the table has no rows");
+    const res = {}; res[input] = out;
+    return res;
+}
+
 function createInstance(container, options) {
     let API;
 
@@ -400,7 +453,6 @@ const theme = {
     font: "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
     palette: ["#4e79a7","#f28e2b","#e15759","#76b7b2","#59a14f","#edc948","#b07aa1","#ff9da7","#9c755f","#bab0ac"]
 };
-function surfaceColor() { return theme.surface; }
 /* the chart's effective background: a chosen solid color, otherwise the theme surface (so exports and the on-page data block match the chart) */
 function chartBg() { return (state.bg && state.bg.type === "color" && state.bg.opacity >= 1) ? state.bg.color : theme.surface; }
 function fgColor() { return theme.fg; }
@@ -1296,6 +1348,7 @@ function applyAppData(d) {
     renderChart(); emitHistory(); emit("statechange");
 }
 
+
 /* ===== PUBLIC API ===== */
 function setLocale(code) { currentLocale = code; renderChart(); emit("locale", code); emit("statechange"); }
 function getTypes() {
@@ -1337,6 +1390,8 @@ function getCountries() {
         setDatasetLabel: function (s) { beginChange(); state.datasetLabel = s; renderChart(); return API; },
         setState: function (s) { beginChange(); applyAppData({ app: s }); return API; },
         getState: function () { return JSON.parse(JSON.stringify(state)); },
+        /* a CSV table as the data of the current chart type (see dataFromCSV); one undo step */
+        importCSV: function (text) { const d = dataFromCSV(text, state.chartType); beginChange(); Object.assign(state, d); renderChart(); emitHistory(); emit("statechange"); return API; },
         setBackground: function (bg) { beginChange(); state.bg = normBg(bg && bg.type ? bg : Object.assign({}, state.bg, bg)); loadBgImage(); renderChart(); emit("statechange"); return API; },
         setTheme: function (th) { setTheme(th); return API; },
         setAnimation: function (b) { setAnimation(b); return API; },
@@ -1393,10 +1448,11 @@ const ChartMaker = {
     loadLocaleJSON: loadLocaleJSON,
     registerCountries: registerCountries,
     loadCountriesJSON: loadCountriesJSON,
-    __countries: countryPacks,
     create: createInstance,
     decodeImage: decodeImage,
     listExportFormats: listExportFormats,
+    dataFromCSV: dataFromCSV,
+    parseCSV: parseCSV,
     /* the full image-forge API — anything not already wrapped above (decodeImage,
        listExportFormats) is still reachable here: ImageForge.encode, .engine(),
        .ensureMagick(), .isNativeOnly(), .listServiceFormats(), etc. */
@@ -1414,7 +1470,7 @@ const ChartMaker = {
 };
 
 export default ChartMaker;
-export { decodeImage, listExportFormats, ImageForge, FontForge };
+export { decodeImage, listExportFormats, dataFromCSV, parseCSV, ImageForge, FontForge };
 export { createInstance as create, loadLocaleJSON, setUrls, registerCountries, loadCountriesJSON };
 export const registerLocale = ChartMaker.registerLocale;
 export const version = ChartMaker.version;

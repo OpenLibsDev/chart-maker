@@ -1,0 +1,40 @@
+{
+ "sections": [
+  [
+   "Getting started",
+   "The preview is on the right (on top on a phone) and redraws on every change; all controls are in the “Chart settings” card on the left (below on a phone). Choose a chart type, enter a title and a dataset name, fill in the data table, then open “Export” to download the image or save the project."
+  ],
+  [
+   "Chart types",
+   "<p>There are 29 types, grouped by how their data is entered:</p><ul><li><b>Label / value</b>: bar, line, area, horizontal bar, pie, doughnut, radar, polar area, word cloud.</li><li><b>X / Y points</b>: scatter (X, Y), bubble (X, Y, size).</li><li><b>Several datasets</b>: stacked, grouped, multi line, combo (each dataset is a bar or a line).</li><li><b>Category and value list</b>: box plot, violin.</li><li><b>Hierarchy</b>: treemap (label, value, group).</li><li><b>Grid</b>: heatmap (X, Y, value).</li><li><b>Flows</b>: sankey (from, to, flow).</li><li><b>Map</b>: choropleth (country from a list, value).</li><li><b>Bar with error bars</b></li><li><b>Candlestick / OHLC</b></li><li><b>Funnel</b></li><li><b>Venn</b></li><li><b>Graph (network)</b></li><li><b>Gauge</b></li><li><b>Function</b> (y = f(x))</li></ul>"
+  ],
+  [
+   "Entering data",
+   "<p>The data table adapts to the chosen type. «Add row» adds an entry, the cross removes one.</p><ul><li><b>Label / value</b>: a label and a number.</li><li><b>Points</b>: X and Y (bubble also has size).</li><li><b>Several datasets</b>: categories are comma-separated, each dataset's values are a comma-separated list of numbers; in combo each dataset is set to bar or line.</li><li><b>Box / violin</b>: a comma-separated list of numbers in the values field.</li><li><b>Heatmap</b>: X, Y (categories) and a value.</li><li><b>Sankey</b>: from, to and the flow amount.</li><li><b>Choropleth</b>: the country is picked from a dropdown (names in the interface language), plus a value.</li><li><b>Bar with error bars</b>: Label, Value, Error.</li><li><b>Candlestick / OHLC</b>: Date, O/H/L/C.</li><li><b>Funnel</b>: Label, Value.</li><li><b>Venn</b>: Sets (comma separated), Value.</li><li><b>Graph (network)</b>: Nodes (comma separated), From/To.</li><li><b>Gauge</b>: Value, Max.</li><li>The <b>Function</b> type plots y = f(x). Enter an expression — e.g. <code>sin(x)</code>, <code>x^2</code>, <code>sqrt(x)</code> — the X range (min and max) and the number of points. Function evaluates the expression and draws the curve; the formula also appears in the data list under the chart.</li></ul>"
+  ],
+  [
+   "Export",
+   "The “Export” button opens a window: file name, format (PNG, JPEG, WebP, AVIF, GIF, BMP, TIFF, ICO, SVG or PDF), width and height in pixels (empty means the current chart size) and “Include data”, which adds the data list under the chart. The buttons below download the image, print it (the print dialog can also save a PDF) or save the project as a .json file with all settings."
+  ],
+  [
+   "Import and project",
+   "The “Import” button opens a window: choose a .json project file and it is loaded at once with all its data and settings. “Restore unsaved work” brings back the work the browser saved automatically."
+  ],
+  [
+   "Data from a table (CSV)",
+   "Under the data form press “Load a table (CSV)” and choose a CSV file, or send a table here from another app. The columns go in the order of the data form (for example label, value); a header row is skipped. Comma, semicolon or tab work as separators. One step undoes it."
+  ],
+  [
+   "Keyboard shortcuts",
+   "Ctrl/Cmd+Z — undo; Ctrl/Cmd+Y or Ctrl/Cmd+Shift+Z — redo; Ctrl/Cmd+S — the Export window; Ctrl/Cmd+O — the Import window; Ctrl/Cmd+J — the journal. In text fields Ctrl+Z and Ctrl+Y undo and redo typing as usual."
+  ],
+  [
+   "Undo and journal",
+   "<ul><li><b>Undo / Redo</b>: roll data and settings changes back and forward.</li><li><b>Journal</b>: keeps actions, hints and errors; it can be cleared.</li></ul>"
+  ],
+  [
+   "Advanced",
+   "<p>The «Advanced» section above the data table groups optional settings: subtitle; line smoothing, stepped, dashed and filled lines; stacked and logarithmic Y axis; decimation; legend position; point size and line width; animation duration and easing; and on-demand effects — data labels, zoom/pan, annotations, trendline and crosshair. In combo and multi charts each dataset can use the left or right Y axis. Each option appears only for the types it applies to.</p><p class=\"mb-0\"><b>Colors.</b> Under «Canvas background» you can set the background (transparent, a color or an image) and override colors independently: the chart (series), the grid lines, the axis numbers and labels, the title, the dataset / legend text, and the data-list text and its background. «Reset» returns every color to the theme. All of these are saved in the project.</p>"
+  ]
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "sections": [
+  [
+   "Primeiros passos",
+   "A pré-visualização está à direita (em cima num telemóvel) e é redesenhada a cada alteração; todas as definições estão no cartão «Definições do gráfico» à esquerda (em baixo num telemóvel). Escolha um tipo de gráfico, introduza um título e um nome de série, preencha a tabela de dados e abra «Exportar» para transferir a imagem ou guardar o projeto."
+  ],
+  [
+   "Tipos de gráficos",
+   "<p>Existem 29 tipos, agrupados conforme a forma de introduzir os dados:</p><ul><li><b>Rótulo / valor</b>: barras, linhas, área, barras horizontais, circular, anel, radar, área polar, nuvem de palavras.</li><li><b>Pontos X / Y</b>: dispersão (X, Y), bolhas (X, Y, tamanho).</li><li><b>Vários conjuntos de dados</b>: empilhadas, agrupadas, multilinhas, combinado (cada conjunto é uma barra ou uma linha).</li><li><b>Categoria e lista de valores</b>: diagrama de caixa, violino.</li><li><b>Hierarquia</b>: treemap (rótulo, valor, grupo).</li><li><b>Grelha</b>: mapa de calor (X, Y, valor).</li><li><b>Fluxos</b>: sankey (de, para, fluxo).</li><li><b>Mapa</b>: coroplético (país escolhido de uma lista, valor).</li><li><b>Barras com barras de erro</b></li><li><b>Velas / OHLC</b></li><li><b>Funil</b></li><li><b>Venn</b></li><li><b>Grafo (rede)</b></li><li><b>Medidor</b></li><li><b>Função</b> (y = f(x))</li></ul>"
+  ],
+  [
+   "Introduzir dados",
+   "<p>A tabela de dados adapta-se ao tipo escolhido. «Adicionar linha» acrescenta uma entrada, a cruz remove uma.</p><ul><li><b>Rótulo / valor</b>: um rótulo e um número.</li><li><b>Pontos</b>: X e Y (as bolhas também têm tamanho).</li><li><b>Vários conjuntos de dados</b>: as categorias são separadas por vírgulas, os valores de cada conjunto são uma lista de números separados por vírgulas; no combinado cada conjunto é definido como barra ou linha.</li><li><b>Caixa / violino</b>: uma lista de números separados por vírgulas no campo de valores.</li><li><b>Mapa de calor</b>: X, Y (categorias) e um valor.</li><li><b>Sankey</b>: de, para e a quantidade do fluxo.</li><li><b>Coroplético</b>: o país é escolhido numa lista pendente (nomes no idioma da interface), mais um valor.</li><li><b>Barras com barras de erro</b>: Rótulo, Valor, Erro.</li><li><b>Velas / OHLC</b>: Data, O/H/L/C.</li><li><b>Funil</b>: Rótulo, Valor.</li><li><b>Venn</b>: Conjuntos (separados por vírgula), Valor.</li><li><b>Grafo (rede)</b>: Nós (separados por vírgula), De/Para.</li><li><b>Medidor</b>: Valor, Máx.</li><li>O tipo <b>Função</b> traça y = f(x). Introduza uma expressão — p. ex. <code>sin(x)</code>, <code>x^2</code>, <code>sqrt(x)</code> — o intervalo X (mín e máx) e o número de pontos. O Função avalia a expressão e desenha a curva; a fórmula também aparece na lista de dados sob o gráfico.</li></ul>"
+  ],
+  [
+   "Exportar",
+   "O botão «Exportar» abre uma janela: nome do ficheiro, formato (PNG, JPEG, WebP, AVIF, GIF, BMP, TIFF, ICO, SVG ou PDF), largura e altura em píxeis (vazio = tamanho atual do gráfico) e «Incluir dados», que acrescenta a lista de dados sob o gráfico. Os botões abaixo descarregam a imagem, imprimem-na (a janela de impressão também pode guardar um PDF) ou guardam o projeto num ficheiro .json com todas as definições."
+  ],
+  [
+   "Importação e projeto",
+   "O botão «Importar» abre uma janela: escolha um ficheiro de projeto .json e ele é carregado de imediato com todos os dados e definições. «Restaurar trabalho não guardado» recupera o trabalho que o navegador guardou automaticamente."
+  ],
+  [
+   "Dados de uma tabela (CSV)",
+   "Por baixo do formulário de dados prima «Carregar uma tabela (CSV)» e escolha um ficheiro CSV, ou envie uma tabela para aqui a partir de outra aplicação. As colunas seguem a ordem do formulário (por exemplo, rótulo e valor); a linha de cabeçalho é ignorada. Separador: vírgula, ponto e vírgula ou tabulação. Anula-se num passo."
+  ],
+  [
+   "Atalhos de teclado",
+   "Ctrl/Cmd+Z — anular; Ctrl/Cmd+Y ou Ctrl/Cmd+Shift+Z — refazer; Ctrl/Cmd+S — janela de exportação; Ctrl/Cmd+O — janela de importação; Ctrl/Cmd+J — registo. Nos campos de texto, Ctrl+Z e Ctrl+Y anulam e refazem a escrita como de costume."
+  ],
+  [
+   "Desfazer e registo",
+   "<ul><li><b>Desfazer / Refazer</b>: recuar e avançar nas alterações de dados e definições.</li><li><b>Registo</b>: guarda ações, dicas e erros; pode ser limpo.</li></ul>"
+  ],
+  [
+   "Avançado",
+   "<p>A secção «Avançado» acima da tabela agrupa definições opcionais: subtítulo; suavização, linhas em degraus, tracejadas e preenchidas; eixo Y empilhado e logarítmico; dizimação; posição da legenda; tamanho do ponto e espessura da linha; duração e suavização da animação; e efeitos a pedido — rótulos, zoom/deslocamento, anotações, linha de tendência e cruz de mira. Em gráficos combinados e múltiplos cada conjunto pode usar o eixo Y esquerdo ou direito. Cada opção aparece apenas para os tipos aplicáveis.</p>"
+  ]
+ ]
+}

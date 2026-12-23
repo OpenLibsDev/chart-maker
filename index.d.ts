@@ -1,101 +1,107 @@
-// Type definitions for @openlibsdev/chart-maker 1.0.3
-// Generated from the library's own exports by tools/build_repos.py. Documentation: https://openlibs.dev/en/lib/chart-maker/
-/** ChartMaker.create("#chart") */
+// Type definitions for @openlibsdev/chart-maker 1.1.0: the library (src/chart-maker.js).
+// Made from the library's own exports. Documentation: https://openlibs.dev/en/lib/chart-maker/
+
+/** What create() returns (ChartMaker.create("#chart")). */
 export interface ChartMakerInstance {
   /** Whether there is an undone change to redo. */
-  canRedo(): any;
+  canRedo: () => any;
   /** Whether there is a change to undo. */
-  canUndo(): any;
+  canUndo: () => any;
   /** Clears the journal of actions and messages. */
-  clearJournal(): any;
+  clearJournal: () => any;
   /** Removes the chart and frees its resources. */
-  destroy(): any;
+  destroy: () => any;
   /** A number from a value or a formula ("2*pi" once mathjs is loaded); 0 for an empty value. */
-  evalNumber(v?: any): any;
+  evalNumber: (v?: any) => any;
   /** Saves the chart to a file: {format, filename, width, height, scale, quality, transparent, includeData}. */
-  exportImage(o?: any): any;
+  exportImage: (o?: any) => any;
   /** Whether the drawing animation is on. */
-  getAnimation(): any;
+  getAnimation: () => any;
   /** Countries of the map charts with their names in the current language. */
-  getCountries(): any;
+  getCountries: () => any;
   /** Returns the data as text lines, one row per line. */
-  getDataLines(): any;
+  getDataLines: () => any;
   /** The journal of actions and messages: [{time, key, arg, type}]. */
-  getJournal(): any;
+  getJournal: () => any;
   /** Which optional chart libraries are on: {name: true/false}. */
-  getLibraries(): any;
+  getLibraries: () => any;
   /** Current language of the chart texts. */
-  getLocale(): any;
+  getLocale: () => any;
   /** Returns a copy of the whole chart state: type, title, data, colors, background. */
-  getState(): any;
+  getState: () => any;
   /** A copy of the current theme: text, background and grid colors, font, palette. */
-  getTheme(): any;
+  getTheme: () => any;
   /** Current chart type. */
-  getType(): any;
+  getType: () => any;
   /** Lists the chart types with their keys, names in the current language and input kind. */
-  getTypes(): any;
+  getTypes: () => any;
+  /** Puts a CSV table into the chart as the data of its current type; one undo step. */
+  importCSV: (text?: any) => any;
   /** A journal entry as text in the current language. */
-  journalText(e?: any): any;
+  journalText: (e?: any) => any;
   /** Loads mathjs for formulas in the data. */
-  loadMath(): any;
+  loadMath: () => any;
   /** Opens a project object made by projectData() or saveProject(). */
-  loadProject(obj?: any): any;
+  loadProject: (obj?: any) => any;
   /** Adds an entry to the journal: text key, type (info, warning, error) and an argument. */
-  log(k?: any, ty?: any, arg?: any): any;
+  log: (k?: any, ty?: any, arg?: any) => any;
   /** Whether mathjs is loaded. */
-  mathReady(): any;
+  mathReady: () => any;
   /** Unsubscribes from an event. */
-  off(ev?: any, cb?: any): any;
+  off: (ev?: any, cb?: any) => any;
   /** Subscribes to an event (statechange, history, locale, …); returns a function that unsubscribes. */
-  on(ev?: any, cb?: any): any;
+  on: (ev?: any, cb?: any) => any;
   /** Opens the print dialog with the chart. */
-  printChart(o?: any): any;
+  printChart: (o?: any) => any;
   /** The project data that saveProject writes to a file, without downloading it (for autosave). */
-  projectData(): any;
+  projectData: () => any;
   /** Redoes the undone change. */
-  redo(): any;
+  redo: () => any;
   /** Draws the chart again. */
-  render(): any;
+  render: () => any;
   /** The finished picture (chart + data list) as a canvas, without saving it: { width, height } to draw at that size, or the chart’s own size × scale; includeData, transparent. */
-  renderImage(o?: any): any;
+  renderImage: (o?: any) => any;
   /** Downloads the chart as a project file. */
-  saveProject(o?: any): any;
+  saveProject: (o?: any) => any;
   /** Turns the drawing animation on or off. */
-  setAnimation(b?: any): any;
-  /** Sets the background: a ImageForge.Background description — none, a color, a gradient, a pattern or a picture (the older {type:"transparent"|"color"|"image"} form is still read). */
-  setBackground(bg?: any): any;
+  setAnimation: (b?: any) => any;
+  /** Sets the background: an ImageForge.Background description — none, a color, a gradient, a pattern or a picture (the older {type:"transparent"|"color"|"image"} form is still read). */
+  setBackground: (bg?: any) => any;
   /** Sets the name of the data series. */
-  setDatasetLabel(s?: any): any;
+  setDatasetLabel: (s?: any) => any;
   /** Turns optional chart libraries on or off; a type that needs a turned-off library falls back to bar. */
-  setLibraries(m?: any): any;
+  setLibraries: (m?: any) => any;
   /** Switches the language of the chart texts. */
-  setLocale(c?: any): any;
+  setLocale: (c?: any) => any;
   /** Replaces the whole state. To change one field, pass {...chart.getState(), field: value}. */
-  setState(s?: any): any;
+  setState: (s?: any) => any;
   /** Sets text, background and grid colors, the font and the palette: {fg, surface, grid, font, palette}. */
-  setTheme(th?: any): any;
+  setTheme: (th?: any) => any;
   /** Sets the chart title. */
-  setTitle(s?: any): any;
+  setTitle: (s?: any) => any;
   /** Sets the chart type by its key (bar, line, pie, radar, …). Returns the chart, so calls can be chained. */
-  setType(v?: any): any;
+  setType: (v?: any) => any;
   /** The chart (+ data list) as real vector SVG text, without saving it (a Promise); includeData, transparent. */
-  svgString(o?: any): any;
+  svgString: (o?: any) => any;
   /** A text of the chart in the current language by its key. */
-  t(key?: any): any;
+  t: (key?: any) => any;
   /** Undoes the last change. */
-  undo(): any;
+  undo: () => any;
+  [member: string]: any;
 }
 
 /** Chart engine: 29 chart types drawn into a <canvas> in a container you give it. No UI of its own; you build the controls and call the API. Export to PNG, SVG, PDF and other image formats. */
 declare const ChartMaker: {
   /** Name and version of the library: {name, version}. */
-  readonly APP: Record<string, any>;
+  readonly APP: { readonly name: string; readonly version: string; readonly created?: string; readonly [key: string]: any };
   /** The font-forge library used by the chart (with its font picker), for fonts on the chart and in exported images. */
   readonly FontForge: Record<string, any>;
   /** The image-forge library used by the chart (with its background picker), for image export and backgrounds. */
   readonly ImageForge: Record<string, any>;
   /** Creates a chart in a container (an element or a CSS selector) and returns the chart instance. */
   readonly create: (container?: any, options?: any) => ChartMakerInstance;
+  /** Turns a CSV table into the data of a chart type: {lv: […]}, {xy: […]}, {multi: {…}} and so on. Columns go in the order of the data form; a header row is skipped. Throws an error with code "csv" for types that take no table. */
+  readonly dataFromCSV: (text?: any, chartType?: any) => any;
   /** Decodes an image file (also HEIC and other formats the browser cannot open) to a data URL, for background pictures. */
   readonly decodeImage: (input?: any) => Promise<any>;
   /** Finds a named color by its name in the given language ("dark blue" → #00008b). */
@@ -112,6 +118,8 @@ declare const ChartMaker: {
   readonly locales: Record<string, any>;
   /** Labels of the color field in the given language (the texts of the color picker), English for a missing language. */
   readonly namedColorTexts: (lang?: any) => Promise<any>;
+  /** Reads CSV text: the separator (comma, semicolon or tab) is found from the first line; quotes are supported. Returns {sep, rows}. */
+  readonly parseCSV: (text?: any) => any;
   /** Adds country names in a language, for the map charts. */
   readonly registerCountries: (code?: any, data?: any) => any;
   /** Adds the texts of an interface language (an object of strings) under its code. */
@@ -129,6 +137,7 @@ export declare const APP: typeof ChartMaker["APP"];
 export declare const FontForge: typeof ChartMaker["FontForge"];
 export declare const ImageForge: typeof ChartMaker["ImageForge"];
 export declare const create: typeof ChartMaker["create"];
+export declare const dataFromCSV: typeof ChartMaker["dataFromCSV"];
 export declare const decodeImage: typeof ChartMaker["decodeImage"];
 export declare const findNamedColor: typeof ChartMaker["findNamedColor"];
 export declare const listExportFormats: typeof ChartMaker["listExportFormats"];
@@ -136,6 +145,7 @@ export declare const listNamedColors: typeof ChartMaker["listNamedColors"];
 export declare const loadCountriesJSON: typeof ChartMaker["loadCountriesJSON"];
 export declare const loadLocaleJSON: typeof ChartMaker["loadLocaleJSON"];
 export declare const namedColorTexts: typeof ChartMaker["namedColorTexts"];
+export declare const parseCSV: typeof ChartMaker["parseCSV"];
 export declare const registerCountries: typeof ChartMaker["registerCountries"];
 export declare const registerLocale: typeof ChartMaker["registerLocale"];
 export declare const setUrls: typeof ChartMaker["setUrls"];

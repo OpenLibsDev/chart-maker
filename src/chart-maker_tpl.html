@@ -1,0 +1,259 @@
+<!--
+  chart-maker_tpl.html — the template of the chart maker: its blocks in App-Kit's frame
+  (app-kit/app-kit_tpl.html: the title bar, toolbar, heading, the "Settings" and "Result" cards, the windows).
+  chart-maker_ui.js puts it into the page; on the site the server renders the same markup (_inc/tpl.php).
+  Texts: data-i18n keys of locales/<lang>.json (the same files chart-maker.js takes the chart's own texts from).
+  A block of the same name in the page (chart-maker.html) replaces the block here.
+
+  Lists: <option>{all}</option> in the chart type list gives every chart type; {popular} the common ones;
+  {bar}, {line}, {pie}, {geo}... one type each, in the order written ({popular}{geo}: the common ones, then the map).
+-->
+
+<!-- the chart; a message line; the data under it (shown when the chart type has data lines) -->
+<template data-block="result">
+  <div class="position-relative chart-stage" id="chart"></div>
+  <div id="msg" class="text-body-secondary small mt-2" aria-live="polite"></div>
+  <div id="chartData" class="cm-chart-data-box rounded small p-2 mt-3 d-none">
+    <h2 class="fs-6 mt-1 mb-2" id="chartDataTitle"></h2>
+    <div class="d-flex flex-wrap column-gap-3 row-gap-1" id="chartDataLines"></div>
+  </div>
+</template>
+
+<template data-block="settings">
+  <details class="ol-sec" open>
+    <summary><i class="bi bi-bar-chart" aria-hidden="true"></i><span data-i18n="f_type">Chart type</span></summary>
+    <div class="ol-sec-body">
+      <label class="visually-hidden" for="type" data-i18n="f_type">Chart type</label>
+      <select class="form-select mb-3" id="type"><option>{all}</option></select>
+      <label class="form-label" for="title" data-i18n="f_title">Title</label>
+      <input type="text" class="form-control mb-3" id="title">
+      <label class="form-label" for="dataset" data-i18n="f_dataset">Dataset name</label>
+      <input type="text" class="form-control" id="dataset">
+    </div>
+  </details>
+
+  <details class="ol-sec" open>
+    <summary><i class="bi bi-table" aria-hidden="true"></i><span data-i18n="f_data">Data</span></summary>
+    <div class="ol-sec-body">
+      <label class="form-label" for="dataTitle" data-i18n="f_data_title">Data heading</label>
+      <input id="dataTitle" type="text" class="form-control mb-2 fw-semibold">
+      <!-- the data form of the chart type: built from the pieces at the end of this file -->
+      <div id="dataForm"></div>
+      <div class="mt-2">
+        <button class="btn btn-outline-primary btn-sm d-inline-flex align-items-center gap-1" id="csvBtn" type="button"><i class="bi bi-filetype-csv" aria-hidden="true"></i><span data-i18n="import_csv">Load a table (CSV)</span></button>
+        <input type="file" id="csvFile" class="d-none" accept=".csv,.tsv,.txt,text/csv,text/plain">
+      </div>
+      <details class="mt-2">
+        <summary class="cursor-pointer">JSON</summary>
+        <textarea class="form-control my-2 font-monospace small" id="data" rows="10" spellcheck="false" aria-label="JSON"></textarea>
+        <button class="btn btn-outline-primary btn-sm" id="applyData" type="button" data-i18n="apply_data">Apply data (JSON)</button>
+      </details>
+    </div>
+  </details>
+
+  <details class="ol-sec" open>
+    <summary><i class="bi bi-palette" aria-hidden="true"></i><span data-i18n="bg_title">Canvas background</span></summary>
+    <div class="ol-sec-body">
+      <!-- the shared "Background" block (image-forge_ui.js, the same in every app) -->
+      <div id="bgBlock" class="mb-2"></div>
+      <details class="mt-2">
+        <summary class="cursor-pointer" data-i18n="f_colors_t">Colors</summary>
+        <div class="mt-2">
+          <div class="mb-2"><label class="form-label" for="chartColor" data-i18n="f_chart_color">Chart color</label><input id="chartColor" type="color" class="form-control form-control-color" value="#4e79a7"></div>
+          <div class="mb-2"><label class="form-label" for="gridColor" data-i18n="f_grid_color">Grid color</label><input id="gridColor" type="color" class="form-control form-control-color" value="#888888"></div>
+          <div class="mb-2"><label class="form-label" for="titleColor" data-i18n="f_title_color">Title color</label><input id="titleColor" type="color" class="form-control form-control-color" value="#212529"></div>
+          <div class="mb-2"><label class="form-label" for="legendColor" data-i18n="f_legend_color">Legend color</label><input id="legendColor" type="color" class="form-control form-control-color" value="#212529"></div>
+          <div class="mb-2"><label class="form-label" for="tickColor" data-i18n="f_tick_color">Axis labels color</label><input id="tickColor" type="color" class="form-control form-control-color" value="#212529"></div>
+          <div class="mb-2"><label class="form-label" for="dataTextColor" data-i18n="f_data_text_color">Data text color</label><input id="dataTextColor" type="color" class="form-control form-control-color" value="#212529"></div>
+          <div class="mb-2"><label class="form-label" for="dataBgColor" data-i18n="f_data_bg_color">Data background</label><input id="dataBgColor" type="color" class="form-control form-control-color" value="#ffffff"></div>
+          <button id="colorsReset" type="button" class="btn btn-outline-secondary btn-sm" data-i18n="colors_reset">Reset</button>
+        </div>
+      </details>
+    </div>
+  </details>
+
+  <!-- only the rows that matter for the chart type are shown (chart-maker_ui.js: ROWS) -->
+  <details class="ol-sec">
+    <summary><i class="bi bi-sliders2" aria-hidden="true"></i><span data-i18n="adv_title">Advanced</span></summary>
+    <div class="ol-sec-body">
+      <div class="mb-2" id="row_subtitle"><label class="form-label" for="subTitle" data-i18n="f_subtitle">Subtitle</label><input type="text" class="form-control" id="subTitle"></div>
+      <div class="mb-2" id="row_tension"><label class="form-label d-flex justify-content-between" for="tension"><span data-i18n="f_tension">Line smoothing</span><output id="tensionOut" class="text-secondary" for="tension"></output></label><input type="range" class="form-range" id="tension" min="0" max="0.5" step="0.05" value="0"></div>
+      <div class="form-check" id="row_stepped"><input class="form-check-input" type="checkbox" id="steppedChk"><label class="form-check-label" for="steppedChk" data-i18n="f_stepped">Stepped line</label></div>
+      <div class="form-check" id="row_fill"><input class="form-check-input" type="checkbox" id="fillChk"><label class="form-check-label" for="fillChk" data-i18n="f_fill">Fill area</label></div>
+      <div class="form-check" id="row_spangaps"><input class="form-check-input" type="checkbox" id="spanGapsChk"><label class="form-check-label" for="spanGapsChk" data-i18n="f_spangaps">Span gaps</label></div>
+      <div class="form-check" id="row_stacked"><input class="form-check-input" type="checkbox" id="stackedChk"><label class="form-check-label" for="stackedChk" data-i18n="f_stacked">Stacked</label></div>
+      <div class="form-check" id="row_logy"><input class="form-check-input" type="checkbox" id="logYChk"><label class="form-check-label" for="logYChk" data-i18n="f_logy">Logarithmic Y axis</label></div>
+      <div class="form-check" id="row_decimation"><input class="form-check-input" type="checkbox" id="decimationChk"><label class="form-check-label" for="decimationChk" data-i18n="f_decimation">Decimation (large data)</label></div>
+      <div class="my-2" id="row_legend">
+        <label class="form-label" for="legendSel" data-i18n="f_legend">Legend</label>
+        <select id="legendSel" class="form-select form-select-sm">
+          <option value="top" data-i18n="leg_top">Top</option>
+          <option value="bottom" data-i18n="leg_bottom">Bottom</option>
+          <option value="left" data-i18n="leg_left">Left</option>
+          <option value="right" data-i18n="leg_right">Right</option>
+          <option value="off" data-i18n="leg_off">Hidden</option>
+        </select>
+      </div>
+      <div class="mb-2" id="row_point"><label class="form-label d-flex justify-content-between" for="pointRadius"><span data-i18n="f_point_radius">Point size</span><output id="pointRadiusOut" class="text-secondary" for="pointRadius"></output></label><input type="range" class="form-range" id="pointRadius" min="0" max="10" step="1" value="3"></div>
+      <div class="mb-2" id="row_linewidth"><label class="form-label d-flex justify-content-between" for="lineWidth"><span data-i18n="f_line_width">Line width</span><output id="lineWidthOut" class="text-secondary" for="lineWidth"></output></label><input type="range" class="form-range" id="lineWidth" min="1" max="6" step="1" value="3"></div>
+      <div class="form-check" id="row_dashed"><input class="form-check-input" type="checkbox" id="dashedChk"><label class="form-check-label" for="dashedChk" data-i18n="f_dashed">Dashed line</label></div>
+      <div class="form-check" id="row_datalabels"><input class="form-check-input" type="checkbox" id="datalabelsChk"><label class="form-check-label" for="datalabelsChk" data-i18n="f_datalabels">Data labels</label></div>
+      <div class="form-check" id="row_zoom"><input class="form-check-input" type="checkbox" id="zoomChk"><label class="form-check-label" for="zoomChk" data-i18n="f_zoom">Zoom / pan</label></div>
+      <div class="form-check" id="row_trendline"><input class="form-check-input" type="checkbox" id="trendlineChk"><label class="form-check-label" for="trendlineChk" data-i18n="f_trendline">Trendline</label></div>
+      <div class="form-check" id="row_crosshair"><input class="form-check-input" type="checkbox" id="crosshairChk"><label class="form-check-label" for="crosshairChk" data-i18n="f_crosshair">Crosshair</label></div>
+      <div class="mt-2" id="row_annotations">
+        <div class="form-label" id="annTitle" data-i18n="f_annotations">Annotations</div>
+        <div id="annBox" role="group" aria-labelledby="annTitle"></div>
+        <button class="btn btn-outline-primary btn-sm mt-2 d-inline-flex align-items-center gap-1" id="addAnnBtn" type="button"><i class="bi bi-plus-lg" aria-hidden="true"></i><span data-i18n="add_annotation">Add annotation</span></button>
+      </div>
+    </div>
+  </details>
+
+  <details class="ol-sec">
+    <summary><i class="bi bi-play-circle" aria-hidden="true"></i><span data-i18n="animation">Animation</span></summary>
+    <div class="ol-sec-body">
+      <div class="form-check mb-2">
+        <input class="form-check-input" type="checkbox" id="anim" checked>
+        <label class="form-check-label" for="anim" data-i18n="animation">Animation</label>
+      </div>
+      <!-- on a phone the slider and the list one under the other, each across the whole width -->
+      <div class="row g-2">
+        <div class="col-12 col-sm-7">
+          <label class="form-label small d-flex justify-content-between" for="animDur"><span data-i18n="f_anim_duration">Animation (ms)</span><output id="animDurOut" class="text-secondary" for="animDur"></output></label>
+          <input type="range" class="form-range" id="animDur" min="0" max="2000" step="100" value="1000">
+        </div>
+        <div class="col-12 col-sm-5">
+          <label class="form-label small" for="animEase" data-i18n="f_anim_easing">Easing</label>
+          <select class="form-select form-select-sm" id="animEase">
+            <option value="linear">linear</option>
+            <option value="easeInOutQuad">easeInOutQuad</option>
+            <option value="easeOutQuart">easeOutQuart</option>
+            <option value="easeOutBounce">easeOutBounce</option>
+            <option value="easeOutElastic">easeOutElastic</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </details>
+</template>
+
+<!-- Export: the shared "Processing and saving" block (image-forge_ui.js), print, the project -->
+<template data-block="export-body">
+  <p class="text-secondary small" data-i18n="exportDesc">Download the result or save the project to continue later.</p>
+  <div class="form-check mb-3">
+    <input class="form-check-input" type="checkbox" id="expData" checked>
+    <label class="form-check-label" for="expData" data-i18n="exp_data">Include data</label>
+  </div>
+  <div id="saveBlock" class="mb-3"></div>
+  <div class="d-grid gap-2">
+    <button class="btn btn-outline-primary d-inline-flex justify-content-center align-items-center gap-1" id="print" type="button"><i class="bi bi-printer" aria-hidden="true"></i><span data-i18n="print">Print</span></button>
+    <button class="btn btn-outline-primary d-inline-flex justify-content-center align-items-center gap-1" id="exportSaveBtn" type="button" data-bs-dismiss="modal"><i class="bi bi-save" aria-hidden="true"></i><span data-i18n="exportSave">Save project (.json)</span></button>
+  </div>
+</template>
+
+<!-- ===== pieces: chart-maker_ui.js copies them (block()) to build the data form of the chart type ===== -->
+
+<!-- a data table: one column per field of the chart type (data-th before the last cell), one data-row per row -->
+<template data-block="data-table">
+  <div>
+    <div class="table-responsive">
+      <table class="table table-sm align-middle mb-2">
+        <thead><tr><th class="text-end"><span class="visually-hidden" data-i18n="col_action">Action</span></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <button type="button" class="btn btn-outline-primary btn-sm d-inline-flex align-items-center gap-1" data-ol="add"><i class="bi bi-plus-lg" aria-hidden="true"></i><span data-i18n="add_row">Add row</span></button>
+  </div>
+</template>
+<template data-block="data-th"><th scope="col"></th></template>
+<template data-block="data-row"><tr><td class="text-end"><button type="button" class="btn btn-outline-danger btn-sm" data-ol="remove" data-i18n-title="remove" data-i18n-label="remove" title="Remove" aria-label="Remove"><i class="bi bi-x-lg" aria-hidden="true"></i></button></td></tr></template>
+<template data-block="data-td"><td><input type="text" class="form-control form-control-sm"></td></template>
+<!-- a country (map charts): {countries} is the list of countries in the current language -->
+<template data-block="data-td-country"><td><select class="form-select form-select-sm"><option>{countries}</option></select></td></template>
+
+<!-- a function (y = f(x)) -->
+<template data-block="data-func">
+  <div class="d-grid gap-2">
+    <div><label class="form-label small mb-1" for="fn-expr" data-i18n="f_expr">Expression f(x)</label><input type="text" class="form-control font-monospace" id="fn-expr" data-key="expr" placeholder="sin(x)"></div>
+    <div class="row g-2">
+      <div class="col-4"><label class="form-label small mb-1" for="fn-xmin" data-i18n="f_xmin">X min</label><input type="number" class="form-control" id="fn-xmin" data-key="xmin"></div>
+      <div class="col-4"><label class="form-label small mb-1" for="fn-xmax" data-i18n="f_xmax">X max</label><input type="number" class="form-control" id="fn-xmax" data-key="xmax"></div>
+      <div class="col-4"><label class="form-label small mb-1" for="fn-samples" data-i18n="f_samples">Points</label><input type="number" class="form-control" id="fn-samples" data-key="samples"></div>
+    </div>
+  </div>
+</template>
+
+<!-- several series: the categories, one data-set card per series -->
+<template data-block="data-multi">
+  <div>
+    <label class="form-label small mb-1" for="cmCategories" data-i18n="f_categories">Categories (comma separated)</label>
+    <input type="text" class="form-control" id="cmCategories" data-key="labels">
+    <div data-ol="sets"></div>
+    <button type="button" class="btn btn-outline-primary btn-sm mt-2 d-inline-flex align-items-center gap-1" data-ol="add"><i class="bi bi-plus-lg" aria-hidden="true"></i><span data-i18n="add_dataset">Add dataset</span></button>
+  </div>
+</template>
+<template data-block="data-set">
+  <div class="card my-2 p-2">
+    <div class="d-flex gap-2 mb-2">
+      <input type="text" class="form-control" data-key="label" data-i18n-label="f_dataset" aria-label="Dataset name">
+      <!-- shown for the combined chart only -->
+      <select class="form-select w-auto" data-key="type" data-i18n-label="f_type" aria-label="Chart type">
+        <option value="bar" data-i18n="type_bar">Bar</option>
+        <option value="line" data-i18n="type_line">Line</option>
+      </select>
+      <button type="button" class="btn btn-outline-danger btn-sm" data-ol="remove" data-i18n-title="remove" data-i18n-label="remove" title="Remove" aria-label="Remove"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+    </div>
+    <label class="form-label small mb-1" data-i18n="col_values">Values (comma separated)</label>
+    <input type="text" class="form-control" data-key="data" placeholder="1, 2, 3">
+  </div>
+</template>
+
+<!-- a graph: its nodes, then a table of its edges (data-table) -->
+<template data-block="data-graph">
+  <div>
+    <label class="form-label small mb-1" for="cmNodes" data-i18n="f_nodes">Nodes (comma separated)</label>
+    <input type="text" class="form-control mb-2" id="cmNodes" data-key="nodes">
+    <div data-ol="edges"></div>
+  </div>
+</template>
+
+<!-- a gauge: one value out of a maximum -->
+<template data-block="data-gauge">
+  <div class="row g-2">
+    <div class="col-4"><label class="form-label small mb-1" for="cmGaugeValue" data-i18n="col_value">Value</label><input type="text" class="form-control" id="cmGaugeValue" data-key="value"></div>
+    <div class="col-4"><label class="form-label small mb-1" for="cmGaugeMax" data-i18n="col_max">Max</label><input type="text" class="form-control" id="cmGaugeMax" data-key="max"></div>
+    <div class="col-4"><label class="form-label small mb-1" for="cmGaugeLabel" data-i18n="col_label">Label</label><input type="text" class="form-control" id="cmGaugeLabel" data-key="label"></div>
+  </div>
+</template>
+
+<!-- while the list of countries loads (map charts) -->
+<template data-block="data-loading"><div class="form-text" data-i18n="geo_loading">Loading map…</div></template>
+
+<!-- one annotation (a line or a band across the chart) -->
+<template data-block="annotation">
+  <div class="card my-2 p-2">
+    <div class="d-flex gap-2 mb-2">
+      <select class="form-select" data-key="type" data-i18n-label="f_annotations" aria-label="Annotations">
+        <option value="line" data-i18n="ann_line">Line</option>
+        <option value="box" data-i18n="ann_box">Box</option>
+      </select>
+      <select class="form-select" data-key="axis" data-i18n-label="f_annotations" aria-label="Annotations">
+        <option value="y" data-i18n="col_y">Y</option>
+        <option value="x" data-i18n="col_x">X</option>
+      </select>
+      <button type="button" class="btn btn-outline-danger btn-sm" data-ol="remove" data-i18n-title="remove" data-i18n-label="remove" title="Remove" aria-label="Remove"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+    </div>
+    <div class="d-flex gap-2 mb-2">
+      <input type="number" class="form-control" data-key="value" data-i18n-placeholder="col_value" data-i18n-label="col_value" placeholder="Value" aria-label="Value">
+      <!-- a band only -->
+      <input type="number" class="form-control" data-key="value2" data-i18n-placeholder="ann_value2" data-i18n-label="ann_value2" placeholder="Value 2" aria-label="Value 2">
+    </div>
+    <div class="d-flex gap-2">
+      <input type="text" class="form-control" data-key="label" data-i18n-placeholder="col_label" data-i18n-label="col_label" placeholder="Label" aria-label="Label">
+      <input type="color" class="form-control form-control-color" data-key="color" value="#e15759">
+    </div>
+  </div>
+</template>
+
+<!-- one line of the data under the chart -->
+<template data-block="data-line"><span class="text-nowrap"></span></template>

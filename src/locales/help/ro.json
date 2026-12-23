@@ -1,0 +1,40 @@
+{
+ "sections": [
+  [
+   "Primii pași",
+   "Previzualizarea este în dreapta (sus pe telefon) și se redesenează la fiecare modificare; toate setările sunt în cardul „Setările graficului” din stânga (jos pe telefon). Alegeți un tip de grafic, introduceți un titlu și un nume de serie, completați tabelul de date, apoi deschideți „Exportă” pentru a descărca imaginea sau a salva proiectul."
+  ],
+  [
+   "Tipuri de grafice",
+   "<p>Există 29 de tipuri, grupate după modul de introducere a datelor:</p><ul><li><b>Etichetă / valoare</b>: bare, linie, arie, bare orizontale, circular, inel, radar, arie polară, nor de cuvinte.</li><li><b>Puncte X / Y</b>: dispersie (X, Y), bule (X, Y, dimensiune).</li><li><b>Mai multe seturi de date</b>: stivuite, grupate, multilinie, combinat (fiecare set este o bară sau o linie).</li><li><b>Categorie și listă de valori</b>: diagramă cutie, vioară.</li><li><b>Ierarhie</b>: treemap (etichetă, valoare, grup).</li><li><b>Grilă</b>: hartă termică (X, Y, valoare).</li><li><b>Fluxuri</b>: sankey (de la, către, flux).</li><li><b>Hartă</b>: coropletică (țară aleasă dintr-o listă, valoare).</li><li><b>Bare cu bare de eroare</b></li><li><b>Lumânări / OHLC</b></li><li><b>Pâlnie</b></li><li><b>Venn</b></li><li><b>Graf (rețea)</b></li><li><b>Indicator</b></li><li><b>Funcție</b> (y = f(x))</li></ul>"
+  ],
+  [
+   "Introducerea datelor",
+   "<p>Tabelul de date se adaptează la tipul ales. «Adaugă rând» adaugă o intrare, crucea elimină una.</p><ul><li><b>Etichetă / valoare</b>: o etichetă și un număr.</li><li><b>Puncte</b>: X și Y (bulele au și dimensiune).</li><li><b>Mai multe seturi de date</b>: categoriile sunt separate prin virgulă, valorile fiecărui set sunt o listă de numere separate prin virgulă; în combinat fiecare set este setat pe bară sau linie.</li><li><b>Cutie / vioară</b>: o listă de numere separate prin virgulă în câmpul de valori.</li><li><b>Hartă termică</b>: X, Y (categorii) și o valoare.</li><li><b>Sankey</b>: de la, către și cantitatea fluxului.</li><li><b>Coropletică</b>: țara se alege dintr-o listă derulantă (nume în limba interfeței), plus o valoare.</li><li><b>Bare cu bare de eroare</b>: Etichetă, Valoare, Eroare.</li><li><b>Lumânări / OHLC</b>: Dată, O/H/L/C.</li><li><b>Pâlnie</b>: Etichetă, Valoare.</li><li><b>Venn</b>: Mulțimi (separate prin virgulă), Valoare.</li><li><b>Graf (rețea)</b>: Noduri (separate prin virgulă), De la/Către.</li><li><b>Indicator</b>: Valoare, Max.</li><li>Tipul <b>Funcție</b> trasează y = f(x). Introduceți o expresie — de ex. <code>sin(x)</code>, <code>x^2</code>, <code>sqrt(x)</code> — intervalul X (min și max) și numărul de puncte. Funcție evaluează expresia și desenează curba; formula apare și în lista de date de sub grafic.</li></ul>"
+  ],
+  [
+   "Exportă",
+   "Butonul „Exportă” deschide o fereastră: numele fișierului, formatul (PNG, JPEG, WebP, AVIF, GIF, BMP, TIFF, ICO, SVG sau PDF), lățimea și înălțimea în pixeli (gol = dimensiunea actuală a graficului) și „Include datele”, care adaugă lista de date sub grafic. Butoanele de dedesubt descarcă imaginea, o tipăresc (fereastra de tipărire poate salva și un PDF) sau salvează proiectul într-un fișier .json cu toate setările."
+  ],
+  [
+   "Import și proiect",
+   "Butonul „Importă” deschide o fereastră: alegeți un fișier de proiect .json și se încarcă imediat cu toate datele și setările. „Restaurează lucrul nesalvat” aduce înapoi lucrul salvat automat de browser."
+  ],
+  [
+   "Date dintr-un tabel (CSV)",
+   "Sub formularul de date apăsați „Încarcă un tabel (CSV)” și alegeți un fișier CSV sau trimiteți aici un tabel din altă aplicație. Coloanele urmează ordinea formularului (de exemplu, etichetă și valoare); rândul de antet este sărit. Separator: virgulă, punct și virgulă sau tab. Se anulează într-un pas."
+  ],
+  [
+   "Comenzi rapide de la tastatură",
+   "Ctrl/Cmd+Z — anulare; Ctrl/Cmd+Y sau Ctrl/Cmd+Shift+Z — refacere; Ctrl/Cmd+S — fereastra de export; Ctrl/Cmd+O — fereastra de import; Ctrl/Cmd+J — jurnal. În câmpurile de text Ctrl+Z și Ctrl+Y anulează și refac tastarea ca de obicei."
+  ],
+  [
+   "Anulare și jurnal",
+   "<ul><li><b>Anulează / Refă</b>: revii înainte și înapoi la modificările datelor și setărilor.</li><li><b>Jurnal</b>: păstrează acțiuni, sfaturi și erori; poate fi golit.</li></ul>"
+  ],
+  [
+   "Avansat",
+   "<p>Secțiunea «Avansat» de deasupra tabelului grupează setări opționale: subtitlu; netezire, linii în trepte, punctate și umplute; axă Y stivuită și logaritmică; decimare; poziția legendei; dimensiunea punctelor și grosimea liniei; durata și tranziția animației; și efecte la cerere — etichete, zoom/panoramare, adnotări, linie de tendință și reticul. În graficele combinate și multiple fiecare set poate folosi axa Y stânga sau dreapta. Fiecare opțiune apare doar pentru tipurile potrivite.</p>"
+  ]
+ ]
+}

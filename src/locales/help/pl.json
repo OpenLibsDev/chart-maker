@@ -1,0 +1,40 @@
+{
+ "sections": [
+  [
+   "Pierwsze kroki",
+   "Podgląd jest po prawej (na telefonie u góry) i odświeża się po każdej zmianie; wszystkie ustawienia są w karcie „Ustawienia wykresu” po lewej (na telefonie u dołu). Wybierz typ wykresu, wpisz tytuł i nazwę serii, wypełnij tabelę danych, a potem otwórz „Eksport”, aby pobrać obraz lub zapisać projekt."
+  ],
+  [
+   "Typy wykresów",
+   "<p>Jest 29 typów, pogrupowanych według sposobu wprowadzania danych:</p><ul><li><b>Etykieta / wartość</b>: słupkowy, liniowy, warstwowy, słupkowy poziomy, kołowy, pierścieniowy, radarowy, obszar polarny, chmura słów.</li><li><b>Punkty X / Y</b>: punktowy (X, Y), bąbelkowy (X, Y, rozmiar).</li><li><b>Kilka zestawów danych</b>: skumulowany, grupowany, wieloliniowy, łączony (każdy zestaw to słupek lub linia).</li><li><b>Kategoria i lista wartości</b>: wykres pudełkowy, skrzypcowy.</li><li><b>Hierarchia</b>: treemap (etykieta, wartość, grupa).</li><li><b>Siatka</b>: mapa cieplna (X, Y, wartość).</li><li><b>Przepływy</b>: sankey (od, do, przepływ).</li><li><b>Mapa</b>: kartogram (kraj wybrany z listy, wartość).</li><li><b>Słupki z słupkami błędów</b></li><li><b>Świecowy / OHLC</b></li><li><b>Lejek</b></li><li><b>Venna</b></li><li><b>Graf (sieć)</b></li><li><b>Wskaźnik</b></li><li><b>Funkcja</b> (y = f(x))</li></ul>"
+  ],
+  [
+   "Wprowadzanie danych",
+   "<p>Tabela danych dopasowuje się do wybranego typu. «Dodaj wiersz» dodaje wpis, krzyżyk usuwa jeden.</p><ul><li><b>Etykieta / wartość</b>: etykieta i liczba.</li><li><b>Punkty</b>: X i Y (bąbelki mają też rozmiar).</li><li><b>Kilka zestawów danych</b>: kategorie oddzielone przecinkami, wartości każdego zestawu to lista liczb oddzielonych przecinkami; w łączonym każdy zestaw ustawia się na słupek lub linię.</li><li><b>Pudełkowy / skrzypcowy</b>: lista liczb oddzielonych przecinkami w polu wartości.</li><li><b>Mapa cieplna</b>: X, Y (kategorie) i wartość.</li><li><b>Sankey</b>: od, do i wielkość przepływu.</li><li><b>Kartogram</b>: kraj wybiera się z listy rozwijanej (nazwy w języku interfejsu), plus wartość.</li><li><b>Słupki z słupkami błędów</b>: Etykieta, Wartość, Błąd.</li><li><b>Świecowy / OHLC</b>: Data, O/H/L/C.</li><li><b>Lejek</b>: Etykieta, Wartość.</li><li><b>Venna</b>: Zbiory (oddzielone przecinkami), Wartość.</li><li><b>Graf (sieć)</b>: Węzły (oddzielone przecinkami), Od/Do.</li><li><b>Wskaźnik</b>: Wartość, Maks.</li><li>Typ <b>Funkcja</b> rysuje y = f(x). Wpisz wyrażenie — np. <code>sin(x)</code>, <code>x^2</code>, <code>sqrt(x)</code> — zakres X (min i maks) oraz liczbę punktów. Funkcja oblicza wyrażenie i rysuje krzywą; wzór pojawia się też na liście danych pod wykresem.</li></ul>"
+  ],
+  [
+   "Eksport",
+   "Przycisk „Eksport” otwiera okno: nazwa pliku, format (PNG, JPEG, WebP, AVIF, GIF, BMP, TIFF, ICO, SVG lub PDF), szerokość i wysokość w pikselach (puste = bieżący rozmiar wykresu) oraz „Dołącz dane”, które dodaje listę danych pod wykresem. Przyciski poniżej pobierają obraz, drukują go (w oknie drukowania można też zapisać PDF) albo zapisują projekt w pliku .json ze wszystkimi ustawieniami."
+  ],
+  [
+   "Import i projekt",
+   "Przycisk „Import” otwiera okno: wybierz plik projektu .json, a zostanie od razu wczytany ze wszystkimi danymi i ustawieniami. „Przywróć niezapisaną pracę” przywraca pracę, którą przeglądarka zapisała automatycznie."
+  ],
+  [
+   "Dane z tabeli (CSV)",
+   "Pod formularzem danych naciśnij „Wczytaj tabelę (CSV)” i wybierz plik CSV albo wyślij tu tabelę z innej aplikacji. Kolumny idą w kolejności formularza (na przykład etykieta i wartość); wiersz nagłówka jest pomijany. Separator: przecinek, średnik lub tabulator. Cofa się to jednym krokiem."
+  ],
+  [
+   "Skróty klawiszowe",
+   "Ctrl/Cmd+Z — cofnij; Ctrl/Cmd+Y lub Ctrl/Cmd+Shift+Z — ponów; Ctrl/Cmd+S — okno eksportu; Ctrl/Cmd+O — okno importu; Ctrl/Cmd+J — dziennik. W polach tekstowych Ctrl+Z i Ctrl+Y jak zwykle cofają i ponawiają wpisywanie."
+  ],
+  [
+   "Cofanie i dziennik",
+   "<ul><li><b>Cofnij / Ponów</b>: przywracanie zmian danych i ustawień w tył i w przód.</li><li><b>Dziennik</b>: przechowuje akcje, wskazówki i błędy; można go wyczyścić.</li></ul>"
+  ],
+  [
+   "Zaawansowane",
+   "<p>Sekcja «Zaawansowane» nad tabelą grupuje opcjonalne ustawienia: podtytuł; wygładzanie, linie schodkowe, przerywane i wypełnione; skumulowana i logarytmiczna oś Y; decymacja; pozycja legendy; rozmiar punktu i grubość linii; czas i wygładzanie animacji; oraz efekty na żądanie — etykiety, powiększenie/przesuwanie, adnotacje, linia trendu i celownik. W wykresach łączonych i wielu każdy zbiór może używać lewej lub prawej osi Y. Każda opcja pojawia się tylko dla odpowiednich typów.</p>"
+  ]
+ ]
+}
