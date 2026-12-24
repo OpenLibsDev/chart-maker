@@ -130,6 +130,7 @@ function loadModule(name) {
         }
     })();
     _moduleCache[name] = p;
+    p.catch(function () { if (_moduleCache[name] === p) delete _moduleCache[name]; });   // a failed load is asked again next time
     return p;
 }
 let CHART_URL = "chart.js/auto";
@@ -137,7 +138,8 @@ let chartReady = null;
 function ensureChart() {
     if (Chart) { return Promise.resolve(); }
     if (chartReady) return chartReady;
-    chartReady = import(CHART_URL).then(function (m) { Chart = m.default || m.Chart || m; });
+    // a load that failed (a phone's network, the CDN for a moment) is forgotten: the next call asks again
+    chartReady = import(CHART_URL).then(function (m) { Chart = m.default || m.Chart || m; }, function (e) { chartReady = null; throw e; });
     return chartReady;
 }
 /* ===== IMAGE EXPORT/IMPORT (delegated to image-forge) =====
@@ -326,8 +328,10 @@ function createInstance(container, options) {
         if (!BackForge.paintNow(c.ctx, b, c.width, c.height)) BackForge.ready(b).then(function () { try { c.draw(); } catch (e) {} }, function () {});
     } };
     const CARTESIAN = ["bar", "line", "scatter", "bubble", "barWithErrorBars", "lineWithErrorBars", "boxplot", "violin", "candlestick", "ohlc"];
-    function newChart(cvs, cfg) {
-        cfg.plugins = (cfg.plugins || []).concat([bgPlugin]);
+    /* noBg: a chart drawn for a picture to save, whose background fillBack / underSVG put under it (drawn once, not
+       twice: a see-through color would come out darker, and a pattern drawn through the SVG context never ends) */
+    function newChart(cvs, cfg, noBg) {
+        cfg.plugins = noBg ? (cfg.plugins || []).filter(function (p) { return p && p.id !== "cmBg"; }) : (cfg.plugins || []).concat([bgPlugin]);
         /* draw a crisp closing vertical line on the right of cartesian plots so the on-screen preview matches the exported image (the edge grid line is otherwise clipped on the live canvas) */
         if (CARTESIAN.indexOf(cfg.type) >= 0 && cfg.plugins.indexOf(gridRightPlugin) < 0) cfg.plugins = cfg.plugins.concat([gridRightPlugin]);
         return new Chart(cvs, cfg);
@@ -453,16 +457,78 @@ const theme = {
     font: "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
     palette: ["#4e79a7","#f28e2b","#e15759","#76b7b2","#59a14f","#edc948","#b07aa1","#ff9da7","#9c755f","#bab0ac"]
 };
-/* the chart's effective background: a chosen solid color, otherwise the theme surface (so exports and the on-page data block match the chart) */
-function chartBg() { return (state.bg && state.bg.type === "color" && state.bg.opacity >= 1) ? state.bg.color : theme.surface; }
-function fgColor() { return theme.fg; }
-function gridColor() { return (state && state.gridColor) ? state.gridColor : theme.grid; }
-/* per-element color overrides (state.*Color); empty = follow the theme foreground/background */
-function titleCol() { return (state && state.titleColor) ? state.titleColor : theme.fg; }
-function legendCol() { return (state && state.legendColor) ? state.legendColor : theme.fg; }
-function tickCol() { return (state && state.tickColor) ? state.tickColor : theme.fg; }
-function dataTextCol() { return (state && state.dataTextColor) ? state.dataTextColor : theme.fg; }
-function dataBgCol() { return (state && state.dataBgColor) ? state.dataBgColor : chartBg(); }
+/* The chart's text and line colors left unset (titleColor, gridColor … "") follow the chart's own background, never the
+   page's light or dark theme, so a saved picture is the same from both: the theme's colors on a light or transparent
+   background (a transparent one is seen on the theme surface, white), light ones on a dark background (a color, a
+   gradient, a pattern; a picture counts as light). A color set in the state is always used as it is. */
+const INK_DARK = { fg: "#212529", grid: "rgba(0,0,0,0.18)" }, INK_LIGHT = { fg: "#f8f9fa", grid: "rgba(255,255,255,0.24)" };
+function rgbOf(c) {   // [r, g, b, alpha] of a CSS color
+    const v = String(normColor(c) || "");
+    let m = /^#([0-9a-f]{6})$/i.exec(v);
+    if (m) return [parseInt(m[1].slice(0, 2), 16), parseInt(m[1].slice(2, 4), 16), parseInt(m[1].slice(4, 6), 16), 1];
+    m = /^rgba?\(([^)]+)\)$/.exec(v);
+    if (m) { const n = m[1].split(",").map(parseFloat); return [n[0], n[1], n[2], n.length > 3 ? n[3] : 1]; }
+    return [255, 255, 255, 0];
+}
+function over(top, alpha, base) { return [0, 1, 2].map(function (i) { return top[i] * alpha + base[i] * (1 - alpha); }); }
+function lum(rgb) {   // relative luminance (WCAG)
+    const f = function (v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+    return 0.2126 * f(rgb[0]) + 0.7152 * f(rgb[1]) + 0.0722 * f(rgb[2]);
+}
+function contrast(a, b) { return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05); }
+function surfaceRgb() { const v = rgbOf(theme.surface); return v[3] > 0 ? over(v, v[3], [255, 255, 255]) : [255, 255, 255]; }
+/* how a background looks on the whole, over `base` ([r, g, b]) */
+function bgLook(b, base) {
+    if (!b || b.type === "transparent") return base;
+    let c = base;
+    if (b.type === "color") { const v = rgbOf(b.color); c = over(v, v[3], base); }
+    else if (b.type === "gradient") {
+        const st = b.gradient.stops; c = [0, 0, 0];
+        st.forEach(function (x) { const v = rgbOf(x.color), m = over(v, v[3], base); c = c.map(function (y, i) { return y + m[i] / st.length; }); });
+    } else if (b.type === "pattern") {
+        const p = b.pattern, bv = rgbOf(p.background), fv = rgbOf(p.color), back = over(bv, bv[3], base);
+        c = over(over(fv, fv[3], back), p.name === "plasma" ? 0.5 : 0.25, back);
+    } else if (b.type === "layers") {
+        b.layers.filter(function (l) { return l.on; }).slice().reverse().forEach(function (l) { c = bgLook(l, c); });
+    }
+    return over(c, b.opacity == null ? 1 : b.opacity, base);
+}
+/* the text and grid colors that read on a background seen as `look`: the theme's own, or the opposite ones */
+function inkOn(look) {
+    const L = lum(look), own = lum(rgbOf(theme.fg)), other = own > 0.4 ? INK_DARK : INK_LIGHT;
+    return contrast(L, own) >= contrast(L, lum(rgbOf(other.fg))) ? { fg: theme.fg, grid: theme.grid } : other;
+}
+function ink() { return inkOn(bgLook(state && state.bg, surfaceRgb())); }
+function fgColor() { return ink().fg; }
+function gridColor() { return (state && state.gridColor) ? state.gridColor : ink().grid; }
+/* per-element color overrides (state.*Color); empty = the colors that read on the chart's background (ink) */
+function titleCol() { return (state && state.titleColor) ? state.titleColor : ink().fg; }
+function legendCol() { return (state && state.legendColor) ? state.legendColor : ink().fg; }
+function tickCol() { return (state && state.tickColor) ? state.tickColor : ink().fg; }
+/* the data under the chart: its own background color, or the chart's background going on under it ("": a color, or
+   nothing at all when the background is transparent); under a gradient, a pattern or a picture, the theme surface */
+function dataBgCol() {
+    if (state && state.dataBgColor) return state.dataBgColor;
+    const b = state && state.bg;
+    return !b || b.type === "transparent" || b.type === "color" ? "" : theme.surface;
+}
+function dataTextCol() {
+    if (state && state.dataTextColor) return state.dataTextColor;
+    const d = dataBgCol();
+    if (!d) return ink().fg;
+    const v = rgbOf(d);
+    return inkOn(over(v, v[3], surfaceRgb())).fg;
+}
+function hexOf(rgb) { return "#" + rgb.map(function (v) { return ("0" + Math.round(Math.max(0, Math.min(255, v))).toString(16)).slice(-2); }).join(""); }
+/* getColors(): the colors the chart is drawn with now; dataBackground: how the data's place looks over the theme
+   surface ("": see-through, the chart's background is transparent) */
+function getColors() {
+    const b = state && state.bg, d = dataBgCol();
+    let back = "";
+    if (d) back = normColor(d);
+    else if (b && b.type === "color") { const v = rgbOf(b.color); back = hexOf(over(v, v[3] * (b.opacity == null ? 1 : b.opacity), surfaceRgb())); }
+    return { text: fgColor(), grid: gridColor(), title: titleCol(), legend: legendCol(), ticks: tickCol(), dataText: dataTextCol(), dataBackground: back };
+}
 /* primary (index 0) series color can be overridden via state.chartColor; the rest follow the theme palette */
 function palColor(i) {
     const p = theme.palette;
@@ -525,7 +591,7 @@ function composeCanvas(chartCanvas, includeData, transparent) {
     out.width = cw + rpad; out.height = ch + tableH;
     const g = out.getContext("2d");
     fillBack(g, out.width, out.height, transparent);
-    if (tableH) { g.fillStyle = dataBgCol(); g.fillRect(0, ch, out.width, tableH); }
+    if (tableH && dataBgCol()) { g.fillStyle = dataBgCol(); g.fillRect(0, ch, out.width, tableH); }
     g.drawImage(chartCanvas, 0, 0);
     if (lines.length) {
         g.fillStyle = fg;
@@ -563,7 +629,7 @@ function renderSizedComposite(W, H, includeData, transparent) {
     out.width = W; out.height = H;
     const g = out.getContext("2d");
     fillBack(g, W, H, transparent);
-    if (tableH) { g.fillStyle = dataBgCol(); g.fillRect(0, chartH, W, tableH); }
+    if (tableH && dataBgCol()) { g.fillStyle = dataBgCol(); g.fillRect(0, chartH, W, tableH); }
     g.drawImage(chartCanvas, 0, 0);
     if (lines.length) {
         g.fillStyle = fg;
@@ -619,7 +685,60 @@ function localRegion(name) {
     if (geoData) { for (let i = 0; i < geoData.length; i++) if (geoData[i].properties.name === name) return countryLabel(geoData[i]); }
     return name;
 }
-function setMsg(text) { emit("message", text || ""); }
+/* a message for the page ("message" event); while there is no chart it also stands in the middle of the chart's empty
+   place, with a button to try again when a library did not arrive (retry) */
+function setMsg(text, retry) {
+    if (stageEl) {
+        stageEl.hidden = !text || !!chart;
+        if (!stageEl.hidden) {
+            stageEl.firstChild.textContent = text;
+            stageEl.lastChild.textContent = tx("lib_retry_btn"); stageEl.lastChild.hidden = !retry;
+        }
+    }
+    emit("message", text || "");
+}
+
+/* ----- a library that did not arrive -----
+   Chart.js and the libraries of some chart types come from a CDN. One that does not arrive (a phone's network, the CDN
+   for a moment) is asked for again by itself: after 2, 4, 8 … up to 30 seconds, at once when the network is back or the
+   page is shown again, at every change of the chart and with the button. Until then the chart's place says so. */
+const STAGE_EN = { chart_loading: "Loading the chart…", lib_retry: "The chart library did not load. Trying again…",
+    lib_offline: "No connection: the chart library did not load. The chart will appear when the connection is back.", lib_retry_btn: "Try again" };
+let stageEl = null, retryTimer = 0, retryStep = 0, waitTimer = 0, chartWaiting = false, loadingShown = false;
+/* these texts in English until the language's own texts are loaded */
+function tx(key) { const s = t(key); return s === key && STAGE_EN[key] ? STAGE_EN[key] : s; }
+function libMsg() { return tx(typeof navigator !== "undefined" && navigator.onLine === false ? "lib_offline" : "lib_retry"); }
+/* Chart.js is not here yet: asked for (one request at a time); "Loading the chart…" when it takes a while */
+function waitChart() {
+    if (chartWaiting) { if (loadingShown) setMsg(tx("chart_loading")); return; }   // the text again, in the language set since
+    clearTimeout(retryTimer); retryTimer = 0;
+    chartWaiting = true;
+    clearTimeout(waitTimer);
+    waitTimer = setTimeout(function () { if (!Chart && chartWaiting && !retryStep) { loadingShown = true; setMsg(tx("chart_loading")); } }, 700);
+    ensureChart().then(function () {
+        chartWaiting = false; loadingShown = false; clearTimeout(waitTimer); retryStep = 0;
+        applyChartColors(); renderChart();
+    }, function (e) { chartWaiting = false; loadingShown = false; clearTimeout(waitTimer); loadFailed("chart.js", e); });
+}
+/* what: the library; text: the message (else "did not load, trying again" / "no connection") */
+function loadFailed(what, e, text) {
+    if (typeof console !== "undefined") console.warn("Chart-Maker: '" + what + "' did not load —", (e && e.message) || e);
+    if (!retryStep) log("j_lib_err", "error", what);                     // in the journal once, not at every try
+    setMsg(text || libMsg(), true);
+    if (!retryTimer) retryTimer = setTimeout(retryNow, Math.min(30000, 2000 * Math.pow(2, retryStep++)));
+}
+function retryNow() {
+    clearTimeout(retryTimer); retryTimer = 0;
+    Object.keys(_pluginTried).forEach(function (n) { if (!pluginReady(n)) delete _pluginTried[n]; });
+    renderChart();
+}
+/* the network is back, the page is shown again: a library that did not arrive is asked for at once; a drawn chart is
+   drawn again (a phone may drop the picture of a page it hid) */
+function onBack() {
+    if (typeof document !== "undefined" && document.hidden) return;
+    if (retryTimer) retryNow();
+    else if (chart) { try { chart.draw(); } catch (e) {} }
+}
 
 function buildAnnotations() {
     const out = {};
@@ -689,7 +808,7 @@ function baseOptions(extra) {
 function renderChart() {
     const canvas = canvasEl;
     if (!canvas) return;
-    if (!Chart) { ensureChart().then(function () { applyChartColors(); renderChart(); }); return; }
+    if (!Chart) { waitChart(); return; }
     if (chart) { chart.destroy(); chart = null; }
     applyChartColors();
     setMsg("");
@@ -703,10 +822,7 @@ function renderChart() {
                 setMsg(t("type_unavailable")); log("j_lib_err", "error", def.module);
                 if (typeof console !== "undefined") console.warn("Chart-Maker: '" + def.module + "' loaded but controller '" + def.ctype + "' is not registered.");
             }
-        }).catch(function (e) {
-            setMsg(t("type_unavailable")); log("j_lib_err", "error", def.module);
-            if (typeof console !== "undefined") console.warn("Chart-Maker: failed to load '" + def.module + "' —", (e && e.message) || e);
-        });
+        }).catch(function (e) { loadFailed(def.module, e); });
         return;
     }
 
@@ -719,8 +835,10 @@ function renderChart() {
     const notReady = needPlugins.filter(function (n) { return !pluginReady(n) && !_pluginTried[n]; });
     if (notReady.length) {
         setMsg(t("module_loading"));
-        Promise.all(notReady.map(function (n) { return loadModule(n).catch(function (e) { if (typeof console !== "undefined") console.warn("Chart-Maker: plugin '" + n + "' failed \u2014 ", (e && e.message) || e); }); }))
-            .then(function () { notReady.forEach(function (n) { _pluginTried[n] = true; }); setMsg(""); renderChart(); });
+        // a plugin that did not arrive: the chart is drawn without it, and the plugin is asked for again (loadFailed)
+        let failed = null;
+        Promise.all(notReady.map(function (n) { return loadModule(n).catch(function (e) { failed = failed || [n, e]; }); }))
+            .then(function () { notReady.forEach(function (n) { _pluginTried[n] = true; }); setMsg(""); renderChart(); if (failed) loadFailed(failed[0], failed[1]); });
         return;
     }
     const mode = def.input;
@@ -882,7 +1000,7 @@ function renderFunc(canvas) {
     if (!moduleAvailable("mathjs")) {
         setMsg(t("module_loading"));
         loadModule("mathjs").then(function () { if (moduleAvailable("mathjs")) { setMsg(""); if (state.chartType === "func") renderChart(); } else { setMsg(t("type_unavailable")); log("j_lib_err", "error", "mathjs"); } })
-            .catch(function (e) { setMsg(t("type_unavailable")); log("j_lib_err", "error", "mathjs"); if (typeof console !== "undefined") console.warn("Chart-Maker: failed to load 'mathjs' —", (e && e.message) || e); });
+            .catch(function (e) { loadFailed("mathjs", e); });
         return;
     }
     let xmin = Number(f.xmin), xmax = Number(f.xmax);
@@ -1035,7 +1153,7 @@ function renderGeo(canvas) {
     setMsg(t("geo_loading"));
     /* geoData loads asynchronously; until it is ready the data list cannot map region names to localized labels, so notify once it arrives to re-render the (now localized) list */
     ensureGeoData().then(function () { setMsg(""); if (state.chartType === "geo") { draw(); emit("statechange"); } })
-        .catch(function (e) { setMsg(t("j_geo_err")); log(t("j_geo_err") + ": " + (e && e.message || e), "error"); });
+        .catch(function (e) { loadFailed("geo", e, t("j_geo_err")); });
 }
 /* device-pixel ratio of the live chart canvas */
 function liveDpr() {
@@ -1061,7 +1179,7 @@ function offscreenCanvas(width, height) {
         plugins: (cfg.plugins || []).filter(function (p) { return p && p.id !== "cmBg"; }),
         options: opts,
         platform: (Chart && Chart.BasicPlatform) ? Chart.BasicPlatform : undefined
-    });
+    }, true);
     tmp.draw();
     const snap = document.createElement("canvas");
     snap.width = c.width; snap.height = c.height;
@@ -1093,7 +1211,7 @@ function sizedCanvas(w, h) {
         plugins: (cfg.plugins || []).filter(function (p) { return p && p.id !== "cmBg"; }),
         options: opts,
         platform: (Chart && Chart.BasicPlatform) ? Chart.BasicPlatform : undefined
-    });
+    }, true);
     tmp.draw();
     const snap = document.createElement("canvas");
     snap.width = w; snap.height = h;
@@ -1143,15 +1261,28 @@ async function encodeViaMagick(name, fmt, size, includeData, transparent, qualit
     }
 }
 
+/* the chart may still be on its way (a chart type's library loading, Chart.js asked for again): a picture asked for
+   meanwhile waits for it, up to ms (20 s) */
+function whenChart(ms) {
+    return new Promise(function (ok, no) {
+        const end = Date.now() + (ms > 0 ? ms : 20000);
+        (function tick() {
+            if (chart) ok(API);
+            else if (Date.now() > end) no(new Error("no chart"));
+            else setTimeout(tick, 100);
+        })();
+    });
+}
 function exportImage(o) {
-    if (!chart) return;
+    if (!chart) { whenChart().then(function () { exportImage(o); }, function () {}); return; }
     o = o || {};
     const fmt = (o.format || "png").toLowerCase();
     const name = (o.filename || "chart").trim();
     const size = (o.width > 0 && o.height > 0) ? { w: o.width, h: o.height } : null;
     const includeData = o.includeData !== false;
     const scale = Math.max(1, Math.min(3, Number(o.scale) || 1));
-    /* exports always get an opaque background matching the chart (surface or chosen color); the canvas "transparent" setting only affects the chart plot backdrop, not the exported file */
+    /* transparent: what the background leaves uncovered stays see-through in the file (a format that keeps it); otherwise
+       the theme surface (white) is put under it */
     const transparent = !!o.transparent;
     /* svg/pdf: image-forge itself flags these as "better served natively" (ImageForge.isNativeOnly) —
        real vector via canvas2svg, real document via jsPDF — rather than this file re-deciding it. */
@@ -1175,7 +1306,7 @@ function renderImage(o) {
     return composeCanvas(offscreenCanvas(Math.round(chart.canvas.width * scale), Math.round(chart.canvas.height * scale)), includeData, transparent);
 }
 async function svgString(o) {
-    if (!chart) throw new Error("no chart");
+    await whenChart();
     o = o || {};
     if (typeof C2SClass === "undefined") await loadModule("svg");
     return buildSvg(o.includeData !== false, !!o.transparent);
@@ -1203,7 +1334,7 @@ async function encodePdf(name, size, includeData) {
 /* Print: open the composed chart image in a hidden iframe and trigger the browser print dialog (the user can also "Save as PDF" from there). */
 function printChart(o) {
     o = o || {};
-    if (!chart) return;
+    if (!chart) { whenChart().then(function () { printChart(o); }, function () {}); return; }
     try {
         const includeData = o.includeData !== false;
         const cnv = composeCanvas(offscreenCanvas(chart.canvas.width, chart.canvas.height), includeData, false);
@@ -1252,9 +1383,30 @@ function buildSvg(includeData, transparent) {
     if (!ctx.ellipse) ctx.ellipse = function (x, y, rx, ry, rot, st, en, ccw) { this.arc(x, y, Math.max(rx, ry), st, en, ccw); };
     ctx.clip = function () {};
     ctx.clearRect = function () {};
+    /* what a canvas does and canvas2svg does not: a rectangle with a negative width or height is drawn the other way
+       (a candlestick's body when the price fell); a line width of 0 (or not a number) is ignored, the last one stays */
+    ["fillRect", "strokeRect", "rect"].forEach(function (n) {
+        const f = ctx[n];
+        ctx[n] = function (x, y, rw, rh) {
+            if (rw < 0) { x += rw; rw = -rw; }
+            if (rh < 0) { y += rh; rh = -rh; }
+            return f.call(ctx, x, y, rw, rh);
+        };
+    });
+    try {
+        let lineW = ctx.lineWidth;
+        Object.defineProperty(ctx, "lineWidth", { configurable: true, get: function () { return lineW; }, set: function (v) { v = Number(v); if (isFinite(v) && v > 0) lineW = v; } });
+    } catch (e) {}
+    /* colors as canvas2svg reads them; a gradient or pattern made on this context as a reference to it (url(#id)):
+       canvas2svg does not take its own gradient objects back (the sankey's flows are gradients) */
     ["fillStyle", "strokeStyle", "shadowColor"].forEach(function (prop) {
         let val = ctx[prop];
-        try { Object.defineProperty(ctx, prop, { configurable: true, get: function () { return val; }, set: function (v) { val = normColor(v); } }); } catch (e) {}
+        try {
+            Object.defineProperty(ctx, prop, { configurable: true, get: function () { return val; }, set: function (v) {
+                if (v && typeof v === "object" && v.__root && typeof v.__root.getAttribute === "function") val = "url(#" + v.__root.getAttribute("id") + ")";
+                else val = typeof v === "string" && v.indexOf("url(") === 0 ? v : normColor(v);
+            } });
+        } catch (e) {}
     });
     try {
         let fontVal = ctx.font;
@@ -1272,20 +1424,60 @@ function buildSvg(includeData, transparent) {
         realCanvas.width = w; realCanvas.height = chartH;
         realCanvas.getContext = function () { return ctx; };
         ctx.canvas = realCanvas;
-        const tmp = newChart(realCanvas, {
-            type: cfg.type,
-            data: cfg.data,
-            plugins: (cfg.plugins || []).filter(function (p) { return p && p.id !== "cmBg"; }),
-            options: Object.assign({}, cfg.options, { responsive: false, animation: false, events: [], devicePixelRatio: 1 }),
-            platform: (Chart && Chart.BasicPlatform) ? Chart.BasicPlatform : undefined
+        /* Chart.js draws lines through Path2D, which canvas2svg cannot take: while the chart is drawn, a Path2D that
+           records its steps, and stroke(path) / fill(path) that make them again on the SVG context */
+        const RealPath2D = window.Path2D;
+        const RecPath = function (d) { this.ops = typeof d === "string" ? [["svg", [d]]] : d && d.ops ? d.ops.slice() : []; };   // new Path2D("M 0 0 …") too
+        ["moveTo", "lineTo", "bezierCurveTo", "quadraticCurveTo", "arc", "arcTo", "ellipse", "rect", "roundRect", "closePath"].forEach(function (n) {
+            RecPath.prototype[n] = function () { this.ops.push([n, Array.prototype.slice.call(arguments)]); };
         });
-        tmp.draw();
-        tmp.destroy();
+        RecPath.prototype.addPath = function (p) { if (p && p.ops) this.ops.push.apply(this.ops, p.ops); };
+        const stroke0 = ctx.stroke, fill0 = ctx.fill;
+        const replay = function (p) {
+            ctx.beginPath();
+            p.ops.forEach(function (o) { if (o[0] === "svg") ctx.__addPathCommand(o[1][0]); else ctx[o[0]].apply(ctx, o[1]); });
+        };
+        /* canvas2svg draws a path as one element: a second fill (or stroke) of the same path would recolor the first
+           (a bar's or a cell's border, filled after its inside), so the second one goes on a copy of the element */
+        const fresh = function (mark) {
+            const el = ctx.__currentElement;
+            if (el && el[mark] && el.parentNode) { const cp = el.cloneNode(true); el.parentNode.appendChild(cp); ctx.__currentElement = cp; }
+        };
+        const done = function (mark, rule) {
+            const el = ctx.__currentElement;
+            if (el && el.setAttribute) { el[mark] = true; if (rule === "evenodd") el.setAttribute("fill-rule", "evenodd"); }   // a border: the inside stays open
+        };
+        ctx.stroke = function (p) {
+            if (p && p.ops) replay(p); else fresh("cmStroked");
+            const r = stroke0.call(ctx); done("cmStroked"); return r;
+        };
+        ctx.fill = function (p, rule) {
+            if (typeof p === "string") { rule = p; p = null; }
+            if (p && p.ops) replay(p); else fresh("cmFilled");
+            const r = fill0.call(ctx); done("cmFilled", rule); return r;
+        };
+        /* drawn once only: the SVG context keeps every stroke (it is never cleared), so a second draw would lay each
+           see-through bar and grid line twice and make it darker than on the screen */
+        let drawn = false;
+        window.Path2D = RecPath;
+        try {
+            const tmp = newChart(realCanvas, {
+                type: cfg.type,
+                data: cfg.data,
+                plugins: (cfg.plugins || []).concat([{ id: "cmDrawn", afterDraw: function () { drawn = true; } }]),
+                options: Object.assign({}, cfg.options, { responsive: false, animation: false, events: [], devicePixelRatio: 1 }),
+                platform: (Chart && Chart.BasicPlatform) ? Chart.BasicPlatform : undefined
+            }, true);
+            if (!drawn) tmp.draw();
+        } finally {
+            window.Path2D = RealPath2D;
+            // the chart drawn for the file goes away, also when its drawing failed half way
+            try { const left = Chart.getChart(realCanvas); if (left) left.destroy(); } catch (e) {}
+        }
     }
     if (ctx.resetTransform) ctx.resetTransform();
     if (lines.length) {
-        ctx.fillStyle = dataBgCol();
-        ctx.fillRect(0, chartH, w, tableH);
+        if (dataBgCol()) { ctx.fillStyle = dataBgCol(); ctx.fillRect(0, chartH, w + rpad, tableH); }
         ctx.fillStyle = dataTextCol();
         ctx.font = "bold " + Math.round(fs * 1.05) + "px sans-serif";
         ctx.fillText(state.dataTitle || t("f_data"), pad, chartH + pad + Math.round(fs * 0.85));
@@ -1373,6 +1565,18 @@ function getCountries() {
     canvasEl = document.createElement("canvas");
     canvasEl.className = "cm-canvas-el";
     host.appendChild(canvasEl);
+    // the message while there is no chart (setMsg): over the canvas, in the middle; the place is positioned for it
+    stageEl = document.createElement("div");
+    stageEl.className = "cm-stage-msg"; stageEl.hidden = true; stageEl.setAttribute("role", "status");
+    const stageBtn = document.createElement("button");
+    stageBtn.type = "button"; stageBtn.className = "btn btn-sm btn-outline-secondary"; stageBtn.hidden = true;
+    stageBtn.addEventListener("click", retryNow);
+    stageEl.append(document.createElement("div"), stageBtn);
+    host.appendChild(stageEl);
+    if (getComputedStyle(host).position === "static") host.style.position = "relative";
+    canvasEl.addEventListener("contextrestored", function () { if (chart) { try { chart.draw(); } catch (e) {} } });
+    window.addEventListener("online", onBack); window.addEventListener("pageshow", onBack);
+    document.addEventListener("visibilitychange", onBack);
     onLogCb = options.onLog || null;
     if (options.urls) setUrls(options.urls);
     if (options.locale) currentLocale = options.locale;
@@ -1397,6 +1601,7 @@ function getCountries() {
         setAnimation: function (b) { setAnimation(b); return API; },
         getAnimation: function () { return animationOn; },
         getTheme: function () { return JSON.parse(JSON.stringify(theme)); },
+        getColors: function () { return getColors(); },
         setLocale: function (c) { setLocale(c); return API; },
         getLocale: function () { return currentLocale; },
         setLibraries: function (m) { setLibraries(m); return API; },
@@ -1419,6 +1624,7 @@ function getCountries() {
         },
         t: t,
         render: function () { renderChart(); return API; },
+        whenReady: function (ms) { return whenChart(ms); },
         undo: function () { undo(); return API; }, redo: function () { redo(); return API; },
         canUndo: function () { return undoStack.length > 0; }, canRedo: function () { return redoStack.length > 0; },
         exportImage: function (o) { exportImage(o); return API; },
@@ -1434,7 +1640,14 @@ function getCountries() {
         getJournal: function () { return journalArr.slice(); },
         clearJournal: function () { journalArr = []; emit("journal", []); return API; },
         on: on, off: off,
-        destroy: function () { if (chart) { chart.destroy(); chart = null; } if (canvasEl && canvasEl.parentNode) canvasEl.parentNode.removeChild(canvasEl); }
+        destroy: function () {
+            if (chart) { chart.destroy(); chart = null; }
+            if (canvasEl && canvasEl.parentNode) canvasEl.parentNode.removeChild(canvasEl);
+            if (stageEl && stageEl.parentNode) stageEl.parentNode.removeChild(stageEl);
+            clearTimeout(retryTimer); clearTimeout(waitTimer); retryTimer = 0;
+            window.removeEventListener("online", onBack); window.removeEventListener("pageshow", onBack);
+            document.removeEventListener("visibilitychange", onBack);
+        }
     };
     return API;
 }

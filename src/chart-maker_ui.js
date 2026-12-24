@@ -22,14 +22,21 @@ import { autoEnhance as enhanceColors, enhanceColorInput } from "@openlibsdev/ap
 import { mountSaveBlock, mountBackground } from "@openlibsdev/image-forge/ui";
 
 const $ = (id) => document.getElementById(id);
+/* a color as #rrggbb, the form a color field takes (one it cannot read: black, as the field itself does) */
+function hex6(c) {
+    c = String(c || "").trim();
+    if (/^#[0-9a-f]{6}([0-9a-f]{2})?$/i.test(c)) return c.slice(0, 7).toLowerCase();
+    if (/^#[0-9a-f]{3,4}$/i.test(c)) return "#" + c.slice(1, 4).split("").map((x) => x + x).join("").toLowerCase();
+    const m = /^rgba?\(([^)]+)\)$/i.exec(c);
+    if (m) return "#" + m[1].split(",").slice(0, 3).map((v) => ("0" + Math.max(0, Math.min(255, Math.round(parseFloat(v)))).toString(16)).slice(-2)).join("");
+    return "#000000";
+}
 const APP = ChartMaker.APP;
 const TEMPLATE = new URL("./chart-maker_tpl.html", import.meta.url);
 const LOCALES = new URL("./locales/", import.meta.url);
 const WORLD_URL = "https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-110m.json";
 /* {popular} in the template's chart type list */
 const POPULAR = ["bar", "line", "area", "horizontalBar", "pie", "doughnut", "scatter"];
-const THEME_DARK = { fg: "#dee2e6", surface: "#2b3035", grid: "rgba(255,255,255,.22)" };
-const THEME_LIGHT = { fg: "#212529", surface: "#ffffff", grid: "rgba(0,0,0,.18)" };
 /* the data form of each kind of chart: the list in the state, its columns [text key, field, kind, placeholder key], a new row */
 const TABLES = {
     lv:     { list: "lv",     cols: [["col_label", "label", "text"], ["col_value", "value", "number"]], row: () => ({ label: "", value: 0 }) },
@@ -86,6 +93,8 @@ async function start(o) {
     // the frame first: the chart engine draws into its #chart
     await mountApp({ slug: "chart-maker", name: APP.name, version: APP.version, template: o.template || TEMPLATE, mount: o.mount });
     const cm = ChartMaker.create("#chart", { locale: o.lang || "en", urls: { worldUrl: WORLD_URL } });
+    // the engine's messages under the chart; while there is no chart they stand in its place instead (not twice)
+    cm.on("message", function (m) { const s = document.querySelector("#chart .cm-stage-msg"); $("msg").textContent = m && !(s && !s.hidden) ? m : ""; });
     let app = null, ready = false, state = cm.getState(), types = {}, countries = null, typesFilled = false;
     let bgBlock = null, saveBlock = null;
     const t = (k, p) => (app ? app.t(k, p) : k);
@@ -252,9 +261,11 @@ async function start(o) {
         try { lines = cm.getDataLines() || []; } catch (e) { lines = []; }
         box.classList.toggle("d-none", !lines.length);
         if (!lines.length) return;
-        const st = cm.getState(), th = cm.getTheme();
-        box.style.setProperty("--cm-data-bg", st.dataBgColor || (st.bg && st.bg.type === "color" && st.bg.color ? st.bg.color : th.surface));
-        box.style.setProperty("--cm-data-fg", st.dataTextColor || th.fg);
+        // as in the saved picture (getColors): the data's own colors, or the chart's background going on under it (the
+        // white sheet the chart is shown on, when it is transparent) and text that reads on it
+        const st = cm.getState(), c = cm.getColors();
+        box.style.setProperty("--cm-data-bg", c.dataBackground || cm.getTheme().surface);
+        box.style.setProperty("--cm-data-fg", c.dataText);
         $("chartDataTitle").textContent = st.dataTitle || t("f_data");
         const holder = $("chartDataLines");
         holder.replaceChildren.apply(holder, lines.map(function (ln) { const s = piece("data-line"); s.textContent = ln; return s; }));
@@ -268,7 +279,7 @@ async function start(o) {
 
     /* ----- the fields from the state ----- */
     function refreshMeta() {
-        const s = cm.getState(), th = cm.getTheme(), fg = th.fg || "#212529";
+        const s = cm.getState(), th = cm.getTheme(), c = cm.getColors();
         renderChartData();
         $("type").value = s.chartType; $("title").value = s.title; $("dataset").value = s.datasetLabel;
         $("subTitle").value = s.subtitle || "";
@@ -287,11 +298,12 @@ async function start(o) {
         if (bgBlock) bgBlock.set(s.bg);
         $("chartColor").value = s.chartColor || ((th.palette && th.palette[0]) || "#4e79a7");
         $("gridColor").value = s.gridColor || "#888888";
-        $("titleColor").value = s.titleColor || fg;
-        $("legendColor").value = s.legendColor || fg;
-        $("tickColor").value = s.tickColor || fg;
-        $("dataTextColor").value = s.dataTextColor || fg;
-        $("dataBgColor").value = s.dataBgColor || (s.bg && s.bg.type === "color" && s.bg.color ? s.bg.color : (th.surface || "#ffffff"));
+        // the colors left unset: those the chart is drawn with (they follow its background, getColors)
+        $("titleColor").value = hex6(s.titleColor || c.title);
+        $("legendColor").value = hex6(s.legendColor || c.legend);
+        $("tickColor").value = hex6(s.tickColor || c.ticks);
+        $("dataTextColor").value = hex6(s.dataTextColor || c.dataText);
+        $("dataBgColor").value = hex6(s.dataBgColor || c.dataBackground || th.surface || "#ffffff");
         $("data").value = JSON.stringify(s, null, 2);
     }
     function rebuildAll() {
@@ -322,13 +334,9 @@ async function start(o) {
         ]).then(function () { cm.setLocale(code); localizeDemo(); countries = null; rebuildAll(); });
     }
 
-    /* ----- the theme of the page (light / dark): the chart's text and grid colors ----- */
-    function applyTheme() {
-        cm.setTheme(document.documentElement.getAttribute("data-bs-theme") === "dark" ? THEME_DARK : THEME_LIGHT);
-        renderChartData();
-    }
-    new MutationObserver(applyTheme).observe(document.documentElement, { attributes: true, attributeFilter: ["data-bs-theme"] });
-    applyTheme();
+    /* the page's light or dark theme does not change the chart: it is drawn as it is saved (its colors follow its own
+       background), on a white sheet when that is transparent (chart-maker.css) */
+    renderChartData();
 
     /* ----- App-Kit: texts, intro, help, journal, project file, autosave, shortcuts, footer ----- */
     app = await createApp({
@@ -350,7 +358,6 @@ async function start(o) {
     cm.getJournal().forEach(toJournal);
     cm.on("log", toJournal);
     journal.onClear(function () { cm.clearJournal(); });
-    cm.on("message", function (m) { $("msg").textContent = m || ""; });
     cm.on("change", function (s) { $("undoBtn").disabled = !s.canUndo; $("redoBtn").disabled = !s.canRedo; });
     cm.on("statechange", function () { refreshMeta(); app.touch(); });   // app.touch(): the autosave
     $("undoBtn").disabled = $("redoBtn").disabled = true;
@@ -431,7 +438,8 @@ async function start(o) {
         if (saveBlock) { saveBlock.refresh(); return; }
         const withData = () => $("expData").checked;
         saveBlock = await mountSaveBlock($("saveBlock"), {
-            render: function (size) { return cm.renderImage({ width: size ? size.width : 0, height: size ? size.height : 0, includeData: withData(), transparent: true }); },
+            /* the chart may still be on its way (its type's library loading): the picture waits for it (whenReady) */
+            render: async function (size) { await cm.whenReady(); return cm.renderImage({ width: size ? size.width : 0, height: size ? size.height : 0, includeData: withData(), transparent: true }); },
             naturalSize: function () { try { const c = cm.renderImage({ includeData: withData() }); return { width: c.width, height: c.height }; } catch (e) { return null; } },
             vector: { svg: function () { return cm.svgString({ includeData: withData(), transparent: true }); } },
             name: "chart",

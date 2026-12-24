@@ -17,6 +17,8 @@ export interface ChartMakerInstance {
   exportImage: (o?: any) => any;
   /** Whether the drawing animation is on. */
   getAnimation: () => any;
+  /** The colors the chart is drawn with now, the ones set or those chosen to read on its background: {text, grid, title, legend, ticks, dataText, dataBackground} (dataBackground "": no background under the data, the chart's is transparent). */
+  getColors: () => any;
   /** Countries of the map charts with their names in the current language. */
   getCountries: () => any;
   /** Returns the data as text lines, one row per line. */
@@ -87,6 +89,8 @@ export interface ChartMakerInstance {
   t: (key?: any) => any;
   /** Undoes the last change. */
   undo: () => any;
+  /** Waits until the chart is drawn (its type’s library may still be loading): a Promise of the instance; with no chart after ms (20000 by default) it is rejected with Error("no chart"). exportImage(), printChart() and svgString() wait by themselves, renderImage() does not. */
+  whenReady: (ms?: any) => any;
   [member: string]: any;
 }
 

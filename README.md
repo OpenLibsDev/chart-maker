@@ -101,6 +101,7 @@ Some files are loaded only when they are needed (`@imagemagick/magick-wasm`, `@i
 - `chart.evalNumber(v)` — A number from a value or a formula ("2*pi" once mathjs is loaded); 0 for an empty value.
 - `chart.exportImage(o)` — Saves the chart to a file: {format, filename, width, height, scale, quality, transparent, includeData}.
 - `chart.getAnimation()` — Whether the drawing animation is on.
+- `chart.getColors()` — The colors the chart is drawn with now, the ones set or those chosen to read on its background: {text, grid, title, legend, ticks, dataText, dataBackground} (dataBackground "": no background under the data, the chart's is transparent).
 - `chart.getCountries()` — Countries of the map charts with their names in the current language.
 - `chart.getDataLines()` — Returns the data as text lines, one row per line.
 - `chart.getJournal()` — The journal of actions and messages: [{time, key, arg, type}].
@@ -136,6 +137,7 @@ Some files are loaded only when they are needed (`@imagemagick/magick-wasm`, `@i
 - `chart.svgString(o)` — The chart (+ data list) as real vector SVG text, without saving it (a Promise); includeData, transparent.
 - `chart.t(key)` — A text of the chart in the current language by its key.
 - `chart.undo()` — Undoes the last change.
+- `chart.whenReady(ms)` — Waits until the chart is drawn (its type’s library may still be loading): a Promise of the instance; with no chart after ms (20000 by default) it is rejected with Error("no chart"). exportImage(), printChart() and svgString() wait by themselves, renderImage() does not.
 
 The full reference, in 29 languages: https://openlibs.dev/en/lib/chart-maker/ · TypeScript types: `index.d.ts`.
 

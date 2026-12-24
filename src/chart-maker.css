@@ -5,13 +5,18 @@
  *
  * License: MIT.
  */
-.chart-stage { height: 60vh; min-height: 320px; }
+/* the chart's place: a white sheet in both themes, as the saved picture is seen (its own background drawn over it;
+   the text and lines follow that background, not the page's theme) */
+.chart-stage { height: 60vh; min-height: 320px; background: #fff; border-radius: var(--bs-border-radius); overflow: hidden; }
 .table-responsive input[type=date].form-control { min-width: 9rem; }
 
 
 /* ---- chart-maker.js ---- */
 .cm-print-iframe { position: fixed; right: 0; bottom: 0; width: 0; height: 0; border: 0; }
 .cm-canvas-el { display: block; width: 100%; height: 100%; }
+/* the chart's place while it has no chart: what it waits for, in the middle (a library loading, or not arrived) */
+.cm-stage-msg { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .75rem; padding: 1rem; text-align: center; color: #6c757d; }
+.cm-stage-msg[hidden] { display: none; }
 
 /* ---- chart-maker.html inline script: #chartData box ---- */
 .cm-chart-data-box { background: var(--cm-data-bg, inherit); color: var(--cm-data-fg, inherit); }
