@@ -6,6 +6,13 @@
 
 [Live app](https://openlibs.dev/en/app/chart-maker/) · [Documentation](https://openlibs.dev/en/lib/chart-maker/) · [Demo page](demo/index.html) · [npm](https://www.npmjs.com/package/@openlibsdev/chart-maker) · [All OpenLibs libraries](https://openlibs.dev/en/lib/)
 
+<a href="https://openlibs.dev/en/app/chart-maker/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/OpenLibsDev/chart-maker/main/.github/screenshots/dark.png">
+    <img src="https://raw.githubusercontent.com/OpenLibsDev/chart-maker/main/.github/screenshots/light.png" alt="Chart maker: the app" width="880">
+  </picture>
+</a>
+
 `@openlibsdev/chart-maker` is the code of the free [Chart maker](https://openlibs.dev/en/app/chart-maker/) app on OpenLibs, in two parts:
 
 - **the library** — `import ChartMaker from "@openlibsdev/chart-maker"`: an ES module with no interface and no texts, for your own UI;
