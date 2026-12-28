@@ -257,12 +257,12 @@ async function start(o) {
     function renderChartData() {
         const box = $("chartData");
         if (!app) return;   // drawn again once the texts are there
-        let lines = [];
+        let lines;
         try { lines = cm.getDataLines() || []; } catch (e) { lines = []; }
         box.classList.toggle("d-none", !lines.length);
         if (!lines.length) return;
         // as in the saved picture (getColors): the data's own colors, or the chart's background going on under it (the
-        // white sheet the chart is shown on, when it is transparent) and text that reads on it
+        // theme's surface the chart is shown on, when it is transparent) and text that reads on it
         const st = cm.getState(), c = cm.getColors();
         box.style.setProperty("--cm-data-bg", c.dataBackground || cm.getTheme().surface);
         box.style.setProperty("--cm-data-fg", c.dataText);
@@ -334,8 +334,17 @@ async function start(o) {
         ]).then(function () { cm.setLocale(code); localizeDemo(); countries = null; rebuildAll(); });
     }
 
-    /* the page's light or dark theme does not change the chart: it is drawn as it is saved (its colors follow its own
-       background), on a white sheet when that is transparent (chart-maker.css) */
+    /* the page's light or dark theme: a transparent chart is seen on its surface (chart-maker.css), and the colors left
+       unset follow it, on the screen and in the saved pictures (setTheme({ surface })) */
+    function followTheme() {
+        const v = getComputedStyle($("chart") || document.body).getPropertyValue("--bs-body-bg").trim();
+        if (!v || hex6(v) === hex6(cm.getTheme().surface)) return;
+        cm.setTheme({ surface: hex6(v) });
+        if (app) refreshMeta();                                                          // the color fields show the colors drawn now
+    }
+    followTheme();
+    document.addEventListener("app:theme", function () { setTimeout(followTheme); });
+    new MutationObserver(followTheme).observe(document.documentElement, { attributes: true, attributeFilter: ["data-bs-theme"] });
     renderChartData();
 
     /* ----- App-Kit: texts, intro, help, journal, project file, autosave, shortcuts, footer ----- */
@@ -443,6 +452,8 @@ async function start(o) {
             naturalSize: function () { try { const c = cm.renderImage({ includeData: withData() }); return { width: c.width, height: c.height }; } catch (e) { return null; } },
             vector: { svg: function () { return cm.svgString({ includeData: withData(), transparent: true }); } },
             name: "chart",
+            // a transparent chart is seen on the theme's surface (its colors left unset follow it): a JPEG / PDF gets it under
+            surface: function () { return hex6(cm.getTheme().surface); },
             // the chart's own background: the block's Background is the same one as in the settings
             background: {
                 get: function () { return cm.getState().bg; },

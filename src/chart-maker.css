@@ -5,9 +5,9 @@
  *
  * License: MIT.
  */
-/* the chart's place: a white sheet in both themes, as the saved picture is seen (its own background drawn over it;
-   the text and lines follow that background, not the page's theme) */
-.chart-stage { height: 60vh; min-height: 320px; background: #fff; border-radius: var(--bs-border-radius); overflow: hidden; }
+/* the chart's place: the theme's own background, light or dark — a transparent chart is seen on it, and the text and
+   lines left unset follow it (the UI passes it to setTheme({ surface })); a background of the chart's own is drawn over it */
+.chart-stage { height: 60vh; min-height: 320px; background: var(--bs-body-bg); border-radius: var(--bs-border-radius); overflow: hidden; }
 .table-responsive input[type=date].form-control { min-width: 9rem; }
 
 

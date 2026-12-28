@@ -457,10 +457,12 @@ const theme = {
     font: "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
     palette: ["#4e79a7","#f28e2b","#e15759","#76b7b2","#59a14f","#edc948","#b07aa1","#ff9da7","#9c755f","#bab0ac"]
 };
-/* The chart's text and line colors left unset (titleColor, gridColor … "") follow the chart's own background, never the
-   page's light or dark theme, so a saved picture is the same from both: the theme's colors on a light or transparent
-   background (a transparent one is seen on the theme surface, white), light ones on a dark background (a color, a
-   gradient, a pattern; a picture counts as light). A color set in the state is always used as it is. */
+/* The chart's text and line colors left unset (titleColor, gridColor … "") follow what the chart is seen on: its own
+   background, or, when that is transparent (the default), the theme surface — the page's light or dark theme, which the
+   page passes in with setTheme({ surface }) (white until then). So dark text and lines on a light surface or background,
+   light ones on a dark one (a color, a gradient, a pattern; a picture counts as light). A saved picture is the chart as it
+   is seen: a transparent background stays transparent where the format keeps it, else the surface is put under it.
+   A color set in the state is always used as it is. Printing is on white paper: the light colors, whatever the theme. */
 const INK_DARK = { fg: "#212529", grid: "rgba(0,0,0,0.18)" }, INK_LIGHT = { fg: "#f8f9fa", grid: "rgba(255,255,255,0.24)" };
 function rgbOf(c) {   // [r, g, b, alpha] of a CSS color
     const v = String(normColor(c) || "");
@@ -1332,12 +1334,21 @@ async function encodePdf(name, size, includeData) {
     }
 }
 /* Print: open the composed chart image in a hidden iframe and trigger the browser print dialog (the user can also "Save as PDF" from there). */
+/* fn() made with the colors of white paper: a dark theme surface is set aside for it, the chart drawn in the light colors
+   and back again right after, in the same task (so the screen never shows it) */
+function onPaper(fn) {
+    if (lum(surfaceRgb()) > 0.4) return fn();
+    const was = theme.surface, anim = animationOn;
+    theme.surface = "#ffffff"; animationOn = false;
+    try { renderChart(); return fn(); }
+    finally { theme.surface = was; renderChart(); animationOn = anim; }   // drawn back without its animation playing again
+}
 function printChart(o) {
     o = o || {};
     if (!chart) { whenChart().then(function () { printChart(o); }, function () {}); return; }
     try {
         const includeData = o.includeData !== false;
-        const cnv = composeCanvas(offscreenCanvas(chart.canvas.width, chart.canvas.height), includeData, false);
+        const cnv = onPaper(function () { return composeCanvas(offscreenCanvas(chart.canvas.width, chart.canvas.height), includeData, false); });
         const url = cnv.toDataURL("image/png");
         const ifr = document.createElement("iframe");
         ifr.setAttribute("aria-hidden", "true");
