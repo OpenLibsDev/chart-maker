@@ -1,5 +1,7 @@
 # Chart maker
 
+[![npm](https://img.shields.io/npm/v/@openlibsdev/chart-maker?label=npm&color=0d6efd)](https://www.npmjs.com/package/@openlibsdev/chart-maker) [![CI](https://github.com/OpenLibsDev/chart-maker/actions/workflows/ci.yml/badge.svg)](https://github.com/OpenLibsDev/chart-maker/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-198754)](https://github.com/OpenLibsDev/chart-maker/blob/main/LICENSE) [![Texts in 29 languages](https://img.shields.io/badge/texts-29_languages-6f42c1)](https://openlibs.dev/en/lib/chart-maker/)
+
 **Chart engine: 29 chart types drawn into a <canvas> in a container you give it. No UI of its own; you build the controls and call the API. Export to PNG, SVG, PDF and other image formats.**
 
 [Live app](https://openlibs.dev/en/app/chart-maker/) · [Documentation](https://openlibs.dev/en/lib/chart-maker/) · [Demo page](demo/index.html) · [npm](https://www.npmjs.com/package/@openlibsdev/chart-maker) · [All OpenLibs libraries](https://openlibs.dev/en/lib/)
@@ -10,6 +12,8 @@
 - **the app** — `import { init } from "@openlibsdev/chart-maker/ui"`: the same app as on openlibs.dev, with its HTML template, styles, texts in 29 languages and a light and a dark theme, built on [App-Kit](https://github.com/OpenLibsDev/app-kit).
 
 It runs in the browser: files are processed on the device and are not uploaded anywhere. Free, no sign-up.
+
+**Documentation in 29 languages:** [العربية](https://openlibs.dev/ar/lib/chart-maker/) · [བོད་ཡིག](https://openlibs.dev/bo/lib/chart-maker/) · [Català](https://openlibs.dev/ca/lib/chart-maker/) · [Čeština](https://openlibs.dev/cs/lib/chart-maker/) · [Deutsch](https://openlibs.dev/de/lib/chart-maker/) · [English](https://openlibs.dev/en/lib/chart-maker/) · [Español](https://openlibs.dev/es/lib/chart-maker/) · [Euskara](https://openlibs.dev/eu/lib/chart-maker/) · [فارسی](https://openlibs.dev/fa/lib/chart-maker/) · [Français](https://openlibs.dev/fr/lib/chart-maker/) · [עברית](https://openlibs.dev/he/lib/chart-maker/) · [हिन्दी](https://openlibs.dev/hi/lib/chart-maker/) · [Hrvatski](https://openlibs.dev/hr/lib/chart-maker/) · [Magyar](https://openlibs.dev/hu/lib/chart-maker/) · [Bahasa Indonesia](https://openlibs.dev/id/lib/chart-maker/) · [Íslenska](https://openlibs.dev/is/lib/chart-maker/) · [Italiano](https://openlibs.dev/it/lib/chart-maker/) · [日本語](https://openlibs.dev/ja/lib/chart-maker/) · [한국어](https://openlibs.dev/ko/lib/chart-maker/) · [Polski](https://openlibs.dev/pl/lib/chart-maker/) · [Português](https://openlibs.dev/pt/lib/chart-maker/) · [Português (Brasil)](https://openlibs.dev/pt-BR/lib/chart-maker/) · [Română](https://openlibs.dev/ro/lib/chart-maker/) · [Русский](https://openlibs.dev/ru/lib/chart-maker/) · [Shqip](https://openlibs.dev/sq/lib/chart-maker/) · [Türkçe](https://openlibs.dev/tr/lib/chart-maker/) · [Українська](https://openlibs.dev/uk/lib/chart-maker/) · [简体中文](https://openlibs.dev/zh-Hans/lib/chart-maker/) · [繁體中文](https://openlibs.dev/zh-Hant/lib/chart-maker/)
 
 ## Install
 
@@ -140,6 +144,16 @@ Some files are loaded only when they are needed (`@imagemagick/magick-wasm`, `@i
 - `chart.whenReady(ms)` — Waits until the chart is drawn (its type’s library may still be loading): a Promise of the instance; with no chart after ms (20000 by default) it is rejected with Error("no chart"). exportImage(), printChart() and svgString() wait by themselves, renderImage() does not.
 
 The full reference, in 29 languages: https://openlibs.dev/en/lib/chart-maker/ · TypeScript types: `index.d.ts`.
+
+## React, Vue and Svelte
+
+Ready components, one file each: they draw when they mount, follow new props and clean up when they unmount.
+
+- React 18 and 19: [`examples/react/SalesChart.jsx`](https://github.com/OpenLibsDev/chart-maker/blob/main/examples/react/SalesChart.jsx)
+- Vue 3 (`<script setup>`): [`examples/vue/SalesChart.vue`](https://github.com/OpenLibsDev/chart-maker/blob/main/examples/vue/SalesChart.vue)
+- Svelte 5 (runes): [`examples/svelte/SalesChart.svelte`](https://github.com/OpenLibsDev/chart-maker/blob/main/examples/svelte/SalesChart.svelte)
+
+Install the library with npm, and give the page the import map of the files it loads at run time (above). With server rendering (Next.js, Nuxt, SvelteKit), show the component only in the browser. On the [documentation page](https://openlibs.dev/en/lib/chart-maker/#usage) each one opens as a ready Vite project on StackBlitz.
 
 ## The app
 
@@ -296,13 +310,17 @@ It loads the package's own files from `../src/` and the rest from jsDelivr.
 | [chartjs-plugin-zoom](https://www.chartjs.org/chartjs-plugin-zoom/) | 2.2.0 | MIT |
 | [dejavu-fonts-ttf](https://dejavu-fonts.github.io/) | 2.37.3 | Bitstream-Vera |
 | [Google Fonts](https://fonts.google.com/) |  | OFL-1.1 (each font its own) |
-| [harfbuzzjs](https://www.npmjs.com/package/harfbuzzjs) |  | ? |
+| [harfbuzzjs](https://harfbuzz.github.io/harfbuzzjs) | 1.6.4 | MIT |
 | [imagetracerjs](https://github.com/jankovicsandras/imagetracerjs#readme) | 1.2.6 | Unlicense |
 | [jspdf](https://github.com/parallax/jsPDF) | 4.2.1 | MIT |
 | [mathjs](https://mathjs.org) | 12.4.3 | Apache-2.0 |
 | [topojson-client](https://github.com/topojson/topojson-client) | 3.1.0 | ISC |
 
 Each is loaded from its own address (jsDelivr, esm.sh, unpkg or the import map you give); this package holds none of their files.
+
+## Contributing
+
+Bug reports, ideas and better translations are welcome: see [CONTRIBUTING.md](https://github.com/OpenLibsDev/chart-maker/blob/main/CONTRIBUTING.md). A security problem: please report it privately, as [SECURITY.md](https://github.com/OpenLibsDev/chart-maker/blob/main/SECURITY.md) says.
 
 ## License
 
